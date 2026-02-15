@@ -34,7 +34,7 @@ const submit = () => {
 
 <template>
   <App>
-    <!-- T042: Form structure with Tailwind styling -->
+    <!-- Form structure with Tailwind styling -->
     <div class="flex items-center justify-center px-4 py-12" style="min-height: calc(100vh - 72px);">
       <div class="max-w-md w-full space-y-8 bg-white p-8 rounded-lg shadow-md">
       <!-- Header -->
@@ -43,7 +43,7 @@ const submit = () => {
         <h1 class="text-3xl font-bold text-gray-900">
           Welcome back
         </h1>
-        <!-- T046: Link to Register page -->
+        <!-- Link to Register page -->
         <p class="mt-2 text-sm text-gray-600">
           Or
           <Link href="/register" class="text-blue-600 hover:text-blue-500">
@@ -72,7 +72,7 @@ const submit = () => {
             :class="form.errors.email ? 'border-red-500' : 'border-gray-300'"
             placeholder="john@example.com"
           />
-          <!-- T045: Validation error display -->
+          <!-- Validation error display -->
           <div v-if="form.errors.email" class="text-red-600 text-sm mt-1" role="alert">
             {{ form.errors.email }}
           </div>
@@ -94,7 +94,7 @@ const submit = () => {
             :class="form.errors.password ? 'border-red-500' : 'border-gray-300'"
             placeholder="••••••••"
           />
-          <!-- T045: Validation error display -->
+          <!-- Validation error display -->
           <div v-if="form.errors.password" class="text-red-600 text-sm mt-1" role="alert">
             {{ form.errors.password }}
           </div>

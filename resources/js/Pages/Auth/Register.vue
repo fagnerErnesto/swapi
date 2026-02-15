@@ -3,7 +3,7 @@ import { onMounted, ref } from 'vue';
 import { useForm, Link } from '@inertiajs/vue3';
 import App from '@/Pages/App.vue';
 
-// T024: Form data structure using Inertia's useForm
+// Form data structure using Inertia's useForm
 const form = useForm({
   name: '',
   email: '',
@@ -18,7 +18,7 @@ onMounted(() => {
   nameInput.value?.focus();
 });
 
-// T025: Submit handler with Inertia POST
+// Submit handler with Inertia POST
 const submit = () => {
   form.post('/register', {
     preserveScroll: true,
@@ -37,7 +37,7 @@ const submit = () => {
 
 <template>
   <App>
-    <!-- T023: Form structure with Tailwind styling -->
+    <!-- Form structure with Tailwind styling -->
     <div class="flex items-center justify-center px-4 py-12" style="min-height: calc(100vh - 72px);">
       <div class="max-w-md w-full space-y-8 bg-white p-8 rounded-lg shadow-md">
       <!-- Header -->
@@ -45,7 +45,7 @@ const submit = () => {
         <h1 class="text-3xl font-bold text-gray-900">
           Create your account
         </h1>
-        <!-- T027: Link to Login page -->
+        <!-- Link to Login page -->
         <p class="mt-2 text-sm text-gray-600">
           Or
           <Link href="/login" class="text-blue-600 hover:text-blue-500">
@@ -74,7 +74,7 @@ const submit = () => {
             :class="form.errors.name ? 'border-red-500' : 'border-gray-300'"
             placeholder="John Doe"
           />
-          <!-- T026: Validation error display -->
+          <!-- Validation error display -->
           <div v-if="form.errors.name" class="text-red-600 text-sm mt-1" role="alert">
             {{ form.errors.name }}
           </div>
@@ -97,7 +97,7 @@ const submit = () => {
             :class="form.errors.email ? 'border-red-500' : 'border-gray-300'"
             placeholder="john@example.com"
           />
-          <!-- T026: Validation error display -->
+          <!-- Validation error display -->
           <div v-if="form.errors.email" class="text-red-600 text-sm mt-1" role="alert">
             {{ form.errors.email }}
           </div>
@@ -120,7 +120,7 @@ const submit = () => {
             :class="form.errors.password ? 'border-red-500' : 'border-gray-300'"
             placeholder="••••••••"
           />
-          <!-- T026: Validation error display -->
+          <!-- Validation error display -->
           <div v-if="form.errors.password" class="text-red-600 text-sm mt-1" role="alert">
             {{ form.errors.password }}
           </div>
@@ -143,7 +143,7 @@ const submit = () => {
             :class="form.errors.password_confirmation ? 'border-red-500' : 'border-gray-300'"
             placeholder="••••••••"
           />
-          <!-- T026: Validation error display -->
+          <!-- Validation error display -->
           <div v-if="form.errors.password_confirmation" class="text-red-600 text-sm mt-1" role="alert">
             {{ form.errors.password_confirmation }}
           </div>
