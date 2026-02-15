@@ -1,4 +1,5 @@
 <script setup>
+import Header from '@/components/Header.vue';
 
 defineProps({
     message: {
@@ -10,6 +11,7 @@ defineProps({
 
 <template>
     <div class="min-h-screen bg-gray-100">
+        <Header />
         
         <div class="flex items-center justify-center" style="min-height: calc(100vh - 72px);">
             <div class="text-center">
