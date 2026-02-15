@@ -11,6 +11,7 @@ node_modules/
 
 # Build artifacts
 public/build/
+.vite/
 
 # Docker volumes
 mysql-data/
@@ -40,3 +41,13 @@ yarn-error.log*
 # Temporary files
 *.tmp
 *.temp
+.phpunit.result.cache
+.phpunit.cache
+
+# Test coverage
+coverage/
+.coverage/
+htmlcov/
+
+# Environment backups
+*.env.backup

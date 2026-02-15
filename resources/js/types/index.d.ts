@@ -4,11 +4,25 @@ export interface User {
   email: string;
 }
 
+export interface AuthState {
+  user: User | null;
+}
+
 export interface SharedProps {
-  auth: {
-    user: User | null;
-  };
+  auth: AuthState;
   appName: string;
+}
+
+export interface LoginFormData {
+  email: string;
+  password: string;
+}
+
+export interface RegisterFormData {
+  name: string;
+  email: string;
+  password: string;
+  password_confirmation: string;
 }
 
 declare module '@inertiajs/core' {

@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use App\Http\Controllers\Web\AuthController;
 
 /*
 |--------------------------------------------------------------------------
@@ -20,3 +21,29 @@ Route::get('/', function () {
         'canRegister' => Route::has('register'),
     ]);
 })->name('home');
+
+/*
+|--------------------------------------------------------------------------
+| Guest Routes (Unauthenticated Users Only)
+|--------------------------------------------------------------------------
+*/
+Route::middleware('guest')->group(function () {
+    // Registration routes - T022: User Story 1 (Registration)
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register']);
+    
+    // Login routes - T041: User Story 2 (Login)
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
+});
+
+/*
+|--------------------------------------------------------------------------
+| Authenticated Routes (Logged-in Users Only)
+|--------------------------------------------------------------------------
+*/
+Route::middleware('auth')->group(function () {
+    // Logout route - T056: User Story 3 (Logout)
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+});
+

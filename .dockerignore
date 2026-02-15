@@ -1,0 +1,62 @@
+# Git directory
+.git/
+.gitignore
+
+# Dependencies (installed in container)
+node_modules/
+vendor/
+
+# Environment files
+.env*
+!.env.example
+
+# Development tools
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Testing
+tests/
+coverage/
+.phpunit.result.cache
+.phpunit.cache
+phpunit.xml
+
+# Documentation and specs
+*.md
+README.md
+docs/
+specs/
+.specify/
+.github/
+
+# Build artifacts
+public/build/
+public/hot
+.vite/
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+storage/logs/*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker files (don't need these in the image)
+docker-compose*.yml
+Dockerfile*
+.dockerignore
+
+# Temporary files
+*.tmp
+*.temp
+
+# MySQL data
+mysql-data/
