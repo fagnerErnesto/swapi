@@ -1,20 +1,20 @@
 services:
   php:
     build:
-      context: ./backend
+      context: .
       dockerfile: Dockerfile
-    container_name: taskapp-php
+    container_name: lawnapp-php
     working_dir: /var/www/html
     volumes:
-      - ./backend:/var/www/html
+      - ./:/var/www/html
     environment:
       - APP_ENV=${APP_ENV:-local}
       - APP_DEBUG=${APP_DEBUG:-true}
       - DB_CONNECTION=${DB_CONNECTION:-mysql}
       - DB_HOST=${DB_HOST:-mysql}
-      - DB_PORT=${DB_PORT:-3306}
-      - DB_DATABASE=${DB_DATABASE:-taskapp}
-      - DB_USERNAME=${DB_USERNAME:-taskapp}
+      - DB_PORT=3306
+      - DB_DATABASE=${DB_DATABASE:-lawnapp}
+      - DB_USERNAME=${DB_USERNAME:-lawnapp}
       - DB_PASSWORD=${DB_PASSWORD:-secret}
       - MAIL_MAILER=${MAIL_MAILER:-smtp}
       - MAIL_HOST=${MAIL_HOST:-mailhog}
@@ -22,10 +22,10 @@ services:
       - MAIL_USERNAME=${MAIL_USERNAME:-null}
       - MAIL_PASSWORD=${MAIL_PASSWORD:-null}
       - MAIL_ENCRYPTION=${MAIL_ENCRYPTION:-null}
-      - MAIL_FROM_ADDRESS=${MAIL_FROM_ADDRESS:-noreply@taskapp.local}
-      - MAIL_FROM_NAME=${MAIL_FROM_NAME:-Task App}
+      - MAIL_FROM_ADDRESS=${MAIL_FROM_ADDRESS:-noreply@lawnapp.local}
+      - MAIL_FROM_NAME=${MAIL_FROM_NAME:-Lawn App}
     networks:
-      - taskapp-network
+      - lawnapp-network
     depends_on:
       - mysql
     deploy:
@@ -35,14 +35,14 @@ services:
 
   nginx:
     image: nginx:1.24-alpine
-    container_name: taskapp-nginx
+    container_name: lawnapp-nginx
     ports:
-      - "${NGINX_PORT:-8000}:80"
+      - "${NGINX_PORT:-8080}:80"
     volumes:
-      - ./backend/public:/var/www/html/public:ro
+      - ./public:/var/www/html/public:ro
       - ./docker/nginx/conf.d:/etc/nginx/conf.d:ro
     networks:
-      - taskapp-network
+      - lawnapp-network
     depends_on:
       - php
     deploy:
@@ -52,19 +52,19 @@ services:
 
   mysql:
     image: mysql:8.0
-    container_name: taskapp-mysql
+    container_name: lawnapp-mysql
     ports:
-      - "${MYSQL_PORT:-3306}:3306"
+      - "${MYSQL_PORT:-3307}:3306"
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootsecret}
-      MYSQL_DATABASE: ${DB_DATABASE:-taskapp}
-      MYSQL_USER: ${DB_USERNAME:-taskapp}
+      MYSQL_DATABASE: ${DB_DATABASE:-lawnapp}
+      MYSQL_USER: ${DB_USERNAME:-lawnapp}
       MYSQL_PASSWORD: ${DB_PASSWORD:-secret}
     volumes:
       - mysql-data:/var/lib/mysql
       - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
     networks:
-      - taskapp-network
+      - lawnapp-network
     command: --default-authentication-plugin=mysql_native_password
     deploy:
       resources:
@@ -73,81 +73,15 @@ services:
 
   mailhog:
     image: mailhog/mailhog:latest
-    container_name: taskapp-mailhog
+    container_name: lawnapp-mailhog
     ports:
       - "${MAILHOG_SMTP_PORT:-1025}:1025"
       - "${MAILHOG_WEB_PORT:-8025}:8025"
     networks:
-      - taskapp-network
-
-  # =============================================================================
-  # Frontend Service - React TypeScript SPA with Vite
-  # =============================================================================
-  # Purpose: Development environment for the frontend application
-  # Dependencies: Requires nginx (backend) to be healthy before starting
-  # Networking: Communicates with backend via taskapp-network (internal: nginx:80)
-  # Persistence: Source code bind-mounted for HMR, node_modules in named volume
-  # =============================================================================
-  frontend:
-    # Build configuration
-    build:
-      context: ./frontend              # Build from frontend directory
-      dockerfile: Dockerfile            # Use Dockerfile in frontend/
-    
-    # Container configuration
-    container_name: taskapp-frontend    # Fixed name for easy reference
-    
-    # Port mapping: host:container
-    # ${FRONTEND_PORT:-3000} reads from .env or defaults to 3000
-    # This allows developers to customize the host port without changing docker-compose.yml
-    ports:
-      - "${FRONTEND_PORT:-3000}:3000"
-    
-    # Volume mounts
-    volumes:
-      # Bind mount for source code - enables Hot Module Replacement (HMR)
-      # Changes on host immediately visible in container
-      # ./frontend (host) → /app (container)
-      - ./frontend:/app
-      
-      # Named volume for node_modules - performance optimization
-      # Avoids slow I/O through Docker Desktop VM layer on Windows/macOS
-      # Overlays on top of bind mount at /app/node_modules
-      # Persists between container restarts until explicitly removed
-      - frontend-node-modules:/app/node_modules
-    
-    # Environment configuration
-    environment:
-      # Runtime environment mode
-      # Vite uses this to determine build behavior
-      - NODE_ENV=${NODE_ENV:-development}
-    
-    # Load additional environment variables from .env file
-    # VITE_ prefixed variables are exposed to client-side code
-    # The 'required: false' allows startup even if file doesn't exist yet
-    env_file:
-      - path: ./frontend/.env
-        required: false
-    
-    # Docker networking
-    # Join the shared network to communicate with backend services
-    networks:
-      - taskapp-network
-    
-    # Resource limits for container
-    deploy:
-      resources:
-        limits:
-          # Maximum memory usage: 512MB
-          # Sufficient for Vite dev server + React app in development
-          memory: 512M
-          
-          # Maximum CPU usage: 1 full core
-          # Enough for file watching, HMR, and dev server
-          cpus: '1.0'
+      - lawnapp-network
 
 networks:
-  taskapp-network:
+  lawnapp-network:
     driver: bridge
 
 volumes:

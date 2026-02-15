@@ -21,7 +21,7 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www/html
 
 # Copy dependency files first for layer caching
-COPY composer.json composer.lock ./
+COPY composer.json ./
 
 # Install dependencies
 RUN composer install --no-dev --optimize-autoloader --no-interaction --no-scripts
@@ -36,7 +36,7 @@ RUN chmod +x /var/www/html/docker-entrypoint.sh
 RUN chown -R www-data:www-data /var/www/html
 
 # Expose PHP-FPM port
-EXPOSE 9000
+EXPOSE 9001
 
 ENTRYPOINT ["/var/www/html/docker-entrypoint.sh"]
 CMD ["php-fpm"]

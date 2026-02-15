@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-echo "🚀 Starting Task App Backend Setup..."
+echo "🚀 Starting Lawn App Backend Setup..."
 
 # Install composer dependencies if missing
 if [ ! -d "vendor" ] || [ ! -f "vendor/autoload.php" ]; then
@@ -27,7 +27,7 @@ fi
 
 # Wait for database to be ready
 echo "⏳ Waiting for database connection..."
-until php artisan db:show 2>/dev/null | grep -q "mysql"; do
+until php artisan tinker --execute="DB::connection()->getPdo();" 2>/dev/null; do
     echo "   Database not ready yet, waiting..."
     sleep 2
 done
@@ -55,7 +55,7 @@ CLIENT_COUNT=$(php artisan tinker --execute="echo DB::table('oauth_clients')->wh
 
 if [ "$CLIENT_COUNT" = "0" ] || [ -z "$CLIENT_COUNT" ]; then
     echo "📝 Creating Passport personal access client..."
-    php artisan passport:client --personal --name="Task App Personal Access Client" --no-interaction
+    php artisan passport:client --personal --name="Lawn App Personal Access Client" --no-interaction
     echo "✅ Personal access client created"
 else
     echo "✅ Personal access client already exists (count: $CLIENT_COUNT)"
@@ -63,7 +63,7 @@ fi
 
 # Setup test database
 echo "📦 Setting up test database..."
-DB_DATABASE=taskapp_testing php artisan migrate --force 2>/dev/null || echo "   Test database migration skipped"
+DB_DATABASE=lawnapp_testing php artisan migrate --force 2>/dev/null || echo "   Test database migration skipped"
 
 echo "🎉 Backend setup complete! Starting PHP-FPM..."
 echo ""
