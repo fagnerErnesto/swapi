@@ -2,21 +2,28 @@
 
 namespace Tests;
 
+use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
-use Illuminate\Support\Facades\Config;
 
 abstract class TestCase extends BaseTestCase
 {
     /**
-     * Set up the test environment before each test.
-     * Override database configuration to ensure tests use testing database.
+     * Creates the application.
+     *
+     * @return \Illuminate\Foundation\Application
      */
-    protected function setUp(): void
+    public function createApplication(): Application
     {
-        parent::setUp();
+        // Set environment variables BEFORE Laravel loads config
+        $_ENV['DB_DATABASE'] = 'lawnapp_testing';
+        $_SERVER['DB_DATABASE'] = 'lawnapp_testing';
+        putenv('DB_DATABASE=lawnapp_testing');
         
-        // Force testing database configuration
-        // This ensures tests use taskapp_testing regardless of .env settings
-        Config::set('database.connections.mysql.database', 'taskapp_testing');
+        $app = require __DIR__.'/../bootstrap/app.php';
+
+        $app->make(Kernel::class)->bootstrap();
+
+        return $app;
     }
 }
