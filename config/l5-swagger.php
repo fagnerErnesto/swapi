@@ -5,7 +5,7 @@ return [
     'documentations' => [
         'default' => [
             'api' => [
-                'title' => 'Lawn App API',
+                'title' => 'LawnStarter App API',
             ],
 
             'routes' => [

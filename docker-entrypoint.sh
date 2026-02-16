@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-echo "🚀 Starting Lawn App Backend Setup..."
+echo "🚀 Starting LawnStarter App Backend Setup..."
 
 # Install composer dependencies if missing
 if [ ! -d "vendor" ] || [ ! -f "vendor/autoload.php" ]; then
@@ -73,7 +73,7 @@ CLIENT_COUNT=$(php artisan tinker --execute="echo DB::table('oauth_clients')->wh
 
 if [ "$CLIENT_COUNT" = "0" ] || [ -z "$CLIENT_COUNT" ]; then
     echo "📝 Creating Passport personal access client..."
-    php artisan passport:client --personal --name="Lawn App Personal Access Client" --no-interaction
+    php artisan passport:client --personal --name="LawnStarter App Personal Access Client" --no-interaction
     echo "✅ Personal access client created"
 else
     echo "✅ Personal access client already exists (count: $CLIENT_COUNT)"

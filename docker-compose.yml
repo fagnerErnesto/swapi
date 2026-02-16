@@ -23,7 +23,7 @@ services:
       - MAIL_PASSWORD=${MAIL_PASSWORD:-null}
       - MAIL_ENCRYPTION=${MAIL_ENCRYPTION:-null}
       - MAIL_FROM_ADDRESS=${MAIL_FROM_ADDRESS:-noreply@lawnapp.local}
-      - MAIL_FROM_NAME=${MAIL_FROM_NAME:-Lawn App}
+      - MAIL_FROM_NAME=${MAIL_FROM_NAME:-LawnStarter App}
     networks:
       - lawnapp-network
     depends_on:

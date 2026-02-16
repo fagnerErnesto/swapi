@@ -6,11 +6,11 @@ use OpenApi\Attributes as OA;
 
 #[OA\Info(
     version: "1.0.0",
-    title: "Lawn App API",
-    description: "RESTful API for Lawn App Management Application. All endpoints require authentication unless otherwise specified.",
+    title: "LawnStarter App API",
+    description: "RESTful API for LawnStarter App Management Application. All endpoints require authentication unless otherwise specified.",
     contact: new OA\Contact(
         email: "support@lawnapp.example.com",
-        name: "Lawn App Support"
+        name: "LawnStarter App Support"
     ),
     license: new OA\License(
         name: "MIT",
