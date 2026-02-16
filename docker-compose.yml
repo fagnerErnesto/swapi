@@ -4,9 +4,13 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: lawnapp-php
+    restart: unless-stopped
     working_dir: /var/www/html
     volumes:
       - ./:/var/www/html
+      - vendor-data:/var/www/html/vendor
+      - node-modules-data:/var/www/html/node_modules
+      - build-data:/var/www/html/public/build
     environment:
       - APP_ENV=${APP_ENV:-local}
       - APP_DEBUG=${APP_DEBUG:-true}
@@ -27,24 +31,34 @@ services:
     networks:
       - lawnapp-network
     depends_on:
-      - mysql
+      mysql:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "php-fpm-healthcheck || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     deploy:
       resources:
         limits:
-          memory: 512M
+          memory: 768M
 
   nginx:
     image: nginx:1.24-alpine
     container_name: lawnapp-nginx
+    restart: unless-stopped
     ports:
-      - "${NGINX_PORT:-8080}:80"
+      - "${NGINX_PORT:-8000}:80"
     volumes:
       - ./public:/var/www/html/public:ro
+      - build-data:/var/www/html/public/build:ro
       - ./docker/nginx/conf.d:/etc/nginx/conf.d:ro
     networks:
       - lawnapp-network
     depends_on:
-      - php
+      php:
+        condition: service_started
     deploy:
       resources:
         limits:
@@ -53,6 +67,7 @@ services:
   mysql:
     image: mysql:8.0
     container_name: lawnapp-mysql
+    restart: unless-stopped
     ports:
       - "${MYSQL_PORT:-3307}:3306"
     environment:
@@ -74,6 +89,7 @@ services:
   mailhog:
     image: mailhog/mailhog:latest
     container_name: lawnapp-mailhog
+    restart: unless-stopped
     ports:
       - "${MAILHOG_SMTP_PORT:-1025}:1025"
       - "${MAILHOG_WEB_PORT:-8025}:8025"
@@ -87,8 +103,11 @@ networks:
 volumes:
   mysql-data:
     driver: local
-  # Named volume for frontend node_modules
-  # Provides better performance than bind-mounting node_modules on Windows/macOS
+  # Named volumes for PHP dependencies - provides better performance on macOS/Windows
   # Persists between container restarts until explicitly removed with: docker-compose down -v
-  frontend-node-modules:
+  vendor-data:
+    driver: local
+  node-modules-data:
+    driver: local
+  build-data:
     driver: local

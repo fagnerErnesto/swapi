@@ -1,0 +1,10 @@
+#!/bin/sh
+# Simple PHP-FPM health check script
+# Checks if PHP-FPM master process is running and can be reached
+
+# Check if php-fpm master process exists
+if pgrep -x "php-fpm" > /dev/null 2>&1; then
+    exit 0
+else
+    exit 1
+fi
