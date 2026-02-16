@@ -1,0 +1,953 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Lawn App API",
+        "description": "RESTful API for Lawn App Management Application. All endpoints require authentication unless otherwise specified.",
+        "contact": {
+            "name": "Lawn App Support",
+            "email": "support@lawnapp.example.com"
+        },
+        "license": {
+            "name": "MIT",
+            "url": "https://opensource.org/licenses/MIT"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "/api/v1",
+            "description": "API v1 Server"
+        }
+    ],
+    "paths": {
+        "/api/v1/swapi/films": {
+            "get": {
+                "tags": [
+                    "SWAPI - Films"
+                ],
+                "summary": "Get list of Star Wars films",
+                "description": "Retrieves a paginated list of Star Wars films from SWAPI. Requires authentication.",
+                "operationId": "ac4aa080488c8a3dfee9cffe40862152",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number for pagination",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Number of results per page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 10,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "title",
+                        "in": "query",
+                        "description": "Filter by film title (case-insensitive partial match)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "Hope"
+                        }
+                    },
+                    {
+                        "name": "extended",
+                        "in": "query",
+                        "description": "Include extended details for each film",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "default": false
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PaginatedFilmsResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "External API error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/swapi/films/{id}": {
+            "get": {
+                "tags": [
+                    "SWAPI - Films"
+                ],
+                "summary": "Get a specific Star Wars film",
+                "description": "Retrieves detailed information about a specific Star Wars film by ID. Requires authentication.",
+                "operationId": "28660eeb829aacead7d3aca3acf23309",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Film ID",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "1"
+                        }
+                    },
+                    {
+                        "name": "extended",
+                        "in": "query",
+                        "description": "Include extended details",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "default": false
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SingleFilmResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Film not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "External API error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/swapi/people": {
+            "get": {
+                "tags": [
+                    "SWAPI - People"
+                ],
+                "summary": "Get list of Star Wars characters",
+                "description": "Retrieves a paginated list of Star Wars characters from SWAPI. Requires authentication.",
+                "operationId": "8ca5762e684267a5f4d3863d65cb4993",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number for pagination",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Number of results per page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 10,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "name",
+                        "in": "query",
+                        "description": "Filter by character name (case-insensitive partial match)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "Luke"
+                        }
+                    },
+                    {
+                        "name": "extended",
+                        "in": "query",
+                        "description": "Include extended details for each person",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "default": false
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PaginatedPeopleResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "External API error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/swapi/people/{id}": {
+            "get": {
+                "tags": [
+                    "SWAPI - People"
+                ],
+                "summary": "Get a specific Star Wars character",
+                "description": "Retrieves detailed information about a specific Star Wars character by ID. Requires authentication.",
+                "operationId": "ebdf07dcfc5c636a2c17f56c1dc0b853",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Character ID",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "1"
+                        }
+                    },
+                    {
+                        "name": "extended",
+                        "in": "query",
+                        "description": "Include extended details",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "default": false
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SinglePersonResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Character not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "External API error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/auth/register": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Register a new user",
+                "description": "Creates a new user account and returns an access token",
+                "operationId": "15ab81fc91b8e90f74ea030fc44604ca",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name",
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "John Doe"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "john@example.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "minLength": 8,
+                                        "example": "password123"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "501": {
+                        "description": "Not implemented yet",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "API registration not yet implemented"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/login": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Login user",
+                "description": "Authenticates user and returns an access token",
+                "operationId": "5f72bb27f75e659cb11d621b660feaf8",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "john@example.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "password123"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "501": {
+                        "description": "Not implemented yet",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "API login not yet implemented"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/logout": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Logout user",
+                "description": "Revokes the current access token",
+                "operationId": "95268babc80be6aea5dffe685834b88c",
+                "responses": {
+                    "501": {
+                        "description": "Not implemented yet",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "API logout not yet implemented"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/auth/user": {
+            "get": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Get current user",
+                "description": "Returns the currently authenticated user information",
+                "operationId": "62e4c6958807470ac9510916e5e9b0a4",
+                "responses": {
+                    "501": {
+                        "description": "Not implemented yet",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "API user endpoint not yet implemented"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "User": {
+                "required": [
+                    "id",
+                    "name",
+                    "email"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": "John Doe"
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "example": "john@example.com"
+                    },
+                    "email_verified_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "type": "object"
+            },
+            "PaginationMeta": {
+                "properties": {
+                    "current_page": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "from": {
+                        "type": "integer",
+                        "example": 1,
+                        "nullable": true
+                    },
+                    "last_page": {
+                        "type": "integer",
+                        "example": 3
+                    },
+                    "per_page": {
+                        "type": "integer",
+                        "example": 10
+                    },
+                    "to": {
+                        "type": "integer",
+                        "example": 10,
+                        "nullable": true
+                    },
+                    "total": {
+                        "type": "integer",
+                        "example": 30
+                    }
+                },
+                "type": "object"
+            },
+            "UnauthorizedError": {
+                "properties": {
+                    "message": {
+                        "type": "string",
+                        "example": "Unauthenticated."
+                    },
+                    "error": {
+                        "type": "string",
+                        "example": "Authentication required"
+                    }
+                },
+                "type": "object"
+            },
+            "Person": {
+                "properties": {
+                    "uid": {
+                        "type": "string",
+                        "example": "1",
+                        "nullable": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": "Luke Skywalker",
+                        "nullable": true
+                    },
+                    "birth_year": {
+                        "type": "string",
+                        "example": "19BBY",
+                        "nullable": true
+                    },
+                    "eye_color": {
+                        "type": "string",
+                        "example": "blue",
+                        "nullable": true
+                    },
+                    "gender": {
+                        "type": "string",
+                        "example": "male",
+                        "nullable": true
+                    },
+                    "hair_color": {
+                        "type": "string",
+                        "example": "blond",
+                        "nullable": true
+                    },
+                    "height": {
+                        "type": "string",
+                        "example": "172",
+                        "nullable": true
+                    },
+                    "mass": {
+                        "type": "string",
+                        "example": "77",
+                        "nullable": true
+                    },
+                    "skin_color": {
+                        "type": "string",
+                        "example": "fair",
+                        "nullable": true
+                    },
+                    "homeworld": {
+                        "type": "string",
+                        "example": "https://swapi.tech/api/planets/1",
+                        "nullable": true
+                    },
+                    "films": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "species": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "starships": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "vehicles": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "url": {
+                        "type": "string",
+                        "example": "https://swapi.tech/api/people/1",
+                        "nullable": true
+                    },
+                    "created": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "edited": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "Film": {
+                "properties": {
+                    "uid": {
+                        "type": "string",
+                        "example": "1",
+                        "nullable": true
+                    },
+                    "title": {
+                        "type": "string",
+                        "example": "A New Hope",
+                        "nullable": true
+                    },
+                    "episode_id": {
+                        "type": "integer",
+                        "example": 4,
+                        "nullable": true
+                    },
+                    "opening_crawl": {
+                        "type": "string",
+                        "example": "It is a period of civil war...",
+                        "nullable": true
+                    },
+                    "director": {
+                        "type": "string",
+                        "example": "George Lucas",
+                        "nullable": true
+                    },
+                    "producer": {
+                        "type": "string",
+                        "example": "Gary Kurtz, Rick McCallum",
+                        "nullable": true
+                    },
+                    "release_date": {
+                        "type": "string",
+                        "example": "1977-05-25",
+                        "nullable": true
+                    },
+                    "species": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "starships": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "vehicles": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "characters": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "planets": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "url": {
+                        "type": "string",
+                        "example": "https://swapi.tech/api/films/1",
+                        "nullable": true
+                    },
+                    "created": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "edited": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "PaginatedPeopleResponse": {
+                "properties": {
+                    "message": {
+                        "type": "string",
+                        "example": "ok"
+                    },
+                    "total_records": {
+                        "type": "integer",
+                        "example": 82
+                    },
+                    "total_pages": {
+                        "type": "integer",
+                        "example": 9
+                    },
+                    "previous": {
+                        "type": "string",
+                        "example": "https://swapi.tech/api/people?page=0&limit=10",
+                        "nullable": true
+                    },
+                    "next": {
+                        "type": "string",
+                        "example": "https://swapi.tech/api/people?page=2&limit=10",
+                        "nullable": true
+                    },
+                    "results": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Person"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "PaginatedFilmsResponse": {
+                "properties": {
+                    "message": {
+                        "type": "string",
+                        "example": "ok"
+                    },
+                    "total_records": {
+                        "type": "integer",
+                        "example": 6
+                    },
+                    "total_pages": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "previous": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "next": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "results": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Film"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "SinglePersonResponse": {
+                "properties": {
+                    "message": {
+                        "type": "string",
+                        "example": "ok"
+                    },
+                    "result": {
+                        "$ref": "#/components/schemas/Person"
+                    }
+                },
+                "type": "object"
+            },
+            "SingleFilmResponse": {
+                "properties": {
+                    "message": {
+                        "type": "string",
+                        "example": "ok"
+                    },
+                    "result": {
+                        "$ref": "#/components/schemas/Film"
+                    }
+                },
+                "type": "object"
+            },
+            "ErrorResponse": {
+                "properties": {
+                    "error": {
+                        "type": "string",
+                        "example": "Failed to fetch data from SWAPI"
+                    },
+                    "message": {
+                        "type": "string",
+                        "example": "Service temporarily unavailable"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "description": "Enter your Bearer token obtained from /api/v1/auth/login",
+                "scheme": "bearer",
+                "bearerFormat": "JWT"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Authentication",
+            "description": "User authentication endpoints"
+        },
+        {
+            "name": "SWAPI - People",
+            "description": "Star Wars API - People endpoints"
+        },
+        {
+            "name": "SWAPI - Films",
+            "description": "Star Wars API - Films endpoints"
+        }
+    ],
+    "security": [
+        {
+            "bearerAuth": []
+        }
+    ]
+}

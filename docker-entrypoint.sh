@@ -12,6 +12,24 @@ else
     echo "✅ Composer dependencies already installed"
 fi
 
+# Install npm dependencies if missing
+if [ ! -d "node_modules" ]; then
+    echo "📦 Installing NPM dependencies..."
+    npm install --prefer-offline --no-audit
+    echo "✅ NPM dependencies installed"
+else
+    echo "✅ NPM dependencies already installed"
+fi
+
+# Build frontend assets if missing or outdated
+if [ ! -d "public/build" ] || [ ! -f "public/build/manifest.json" ]; then
+    echo "🏗️  Building frontend assets..."
+    npm run build
+    echo "✅ Frontend assets built"
+else
+    echo "✅ Frontend assets already built"
+fi
+
 # Copy .env if it doesn't exist
 if [ ! -f ".env" ]; then
     echo "📄 Creating .env file..."
@@ -59,6 +77,13 @@ if [ "$CLIENT_COUNT" = "0" ] || [ -z "$CLIENT_COUNT" ]; then
     echo "✅ Personal access client created"
 else
     echo "✅ Personal access client already exists (count: $CLIENT_COUNT)"
+fi
+
+# Generate Swagger API documentation (if endpoints are annotated)
+if php artisan l5-swagger:generate 2>/dev/null; then
+    echo "✅ API documentation generated"
+else
+    echo "ℹ️  API documentation will be available once endpoints are annotated with OpenAPI attributes"
 fi
 
 # Setup test database
