@@ -61,9 +61,15 @@ class FilmsService
         $response->throw();
 
         $data = $response->json();
+        
+        // SWAPI has two response structures:
+        // - Search with query: returns all matches in 'result' array (no pagination)
+        // - Browse without query: returns paginated items in 'results' array
+        $resultsKey = isset($data['result']) ? 'result' : 'results';
+        
         $films = array_map(
             fn($item) => FilmDTO::fromApiResponse($item)->toArray(),
-            $data['results'] ?? []
+            $data[$resultsKey] ?? []
         );
 
         return PaginatedResponse::fromApiResponse($data, $films);
