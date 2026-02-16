@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'swapi' => [
+        'base_url' => env('SWAPI_BASE_URL', 'https://www.swapi.tech/api/'),
+    ],
+
 ];
