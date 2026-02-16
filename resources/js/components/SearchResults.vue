@@ -184,7 +184,7 @@ onUnmounted(() => {
           <div
             v-for="result in displayedResults"
             :key="result.uid"
-            class="p-4 bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow"
+            class="p-4 border-b border-gray-200 hover:bg-gray-50 rounded-lg transition-colors"
           >
             <template v-if="isPerson(result)">
               <div class="flex justify-between items-center">
@@ -205,7 +205,7 @@ onUnmounted(() => {
           <div
             v-for="result in displayedResults"
             :key="result.uid"
-            class="p-4 bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow"
+            class="p-4 border-b border-gray-200 hover:bg-gray-50 rounded-lg transition-colors"
           >
             <template v-if="isFilm(result)">
               <div class="flex justify-between items-center">
