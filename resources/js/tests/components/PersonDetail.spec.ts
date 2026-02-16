@@ -119,7 +119,7 @@ describe('PersonDetail', () => {
       wrapper.unmount();
     });
 
-    it('should display homeworld when provided', async () => {
+    it('should not display homeworld section', async () => {
       const mockExtendedResponse = {
         data: {
           data: {
@@ -148,8 +148,8 @@ describe('PersonDetail', () => {
       await wrapper.setProps({ isOpen: true });
       await flushPromises();
 
-      expect(wrapper.text()).toContain('Homeworld');
-      expect(wrapper.text()).toContain('Tatooine');
+      // Homeworld is no longer displayed in Additional Information section
+      expect(wrapper.text()).not.toContain('Homeworld');
       axiosGetSpy.mockRestore();
       wrapper.unmount();
     });
@@ -277,7 +277,7 @@ describe('PersonDetail', () => {
       wrapper.unmount();
     });
 
-    it('should display Additional Information section when homeworld exists', async () => {
+    it('should not display Additional Information section', async () => {
       const mockExtendedResponse = {
         data: {
           data: {
@@ -306,31 +306,9 @@ describe('PersonDetail', () => {
       await wrapper.setProps({ isOpen: true });
       await flushPromises();
 
-      expect(wrapper.text()).toContain('Additional Information');
-      axiosGetSpy.mockRestore();
-      wrapper.unmount();
-    });
-
-    it('should not display Additional Information section when homeworld is missing', () => {
-      const personWithoutHomeworld: SwapiPerson = {
-        uid: '3',
-        name: 'C-3PO',
-        url: 'https://www.swapi.tech/api/people/3',
-      };
-
-      const wrapper = mount(PersonDetail, {
-        props: {
-          person: personWithoutHomeworld,
-          isOpen: true,
-        },
-        global: {
-          stubs: {
-            Teleport: true,
-          },
-        },
-      });
-
+      // Additional Information section has been removed from PersonDetail
       expect(wrapper.text()).not.toContain('Additional Information');
+      axiosGetSpy.mockRestore();
       wrapper.unmount();
     });
   });

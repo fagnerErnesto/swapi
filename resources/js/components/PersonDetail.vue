@@ -157,16 +157,6 @@ watch(() => props.isOpen, (isOpen) => {
                 </div>
               </div>
 
-              <!-- Additional Information -->
-              <div v-if="person.homeworld" class="md:col-span-2 space-y-4">
-                <h4 class="text-lg font-semibold text-gray-900 border-b pb-2">Additional Information</h4>
-                
-                <div class="flex flex-col">
-                  <span class="text-xs font-medium text-gray-500 uppercase">Homeworld</span>
-                  <span class="text-gray-900 mt-1">{{ person.homeworld }}</span>
-                </div>
-              </div>
-
               <!-- Films Section -->
               <div class="md:col-span-2 space-y-4 my-6">
                 <h4 class="text-lg font-semibold text-gray-900 border-b pb-2">Films</h4>
