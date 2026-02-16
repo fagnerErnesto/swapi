@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Api\FilmsController;
+use App\Http\Controllers\Api\PeopleController;
 use App\Http\Controllers\Api\v1\AuthController;
 use Illuminate\Support\Facades\Route;
 
@@ -25,5 +27,20 @@ Route::prefix('v1')
             Route::post('/logout', [AuthController::class, 'logout']);
             Route::get('/user', [AuthController::class, 'getCurrentUser']);
         });
+    });
+
+    // SWAPI routes (Star Wars API integration) - Require authentication
+    Route::middleware('auth')->prefix('swapi')->group(function () {
+        // People endpoints
+        // GET /api/v1/swapi/people?name=Luke&page=1&limit=10&extended=true
+        Route::get('/people', [PeopleController::class, 'index']);
+        // GET /api/v1/swapi/people/1?extended=true
+        Route::get('/people/{id}', [PeopleController::class, 'show']);
+
+        // Films endpoints
+        // GET /api/v1/swapi/films?title=Hope&page=1&limit=10&extended=true
+        Route::get('/films', [FilmsController::class, 'index']);
+        // GET /api/v1/swapi/films/1?extended=true
+        Route::get('/films/{id}', [FilmsController::class, 'show']);
     });
 });
