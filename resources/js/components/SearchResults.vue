@@ -57,6 +57,16 @@ const closeFilmDetail = () => {
   }, 300);
 };
 
+// Handle opening film from person details
+const handleOpenFilmFromPerson = (film: SwapiFilm) => {
+  // Close person detail modal first
+  closePersonDetail();
+  // Small delay to allow person modal to close before opening film modal
+  setTimeout(() => {
+    showFilmDetail(film);
+  }, 300);
+};
+
 // Check if we can load more from server
 const canLoadMoreFromServer = computed(() => {
   if (!meta.value) return false;
@@ -250,6 +260,7 @@ onUnmounted(() => {
       :person="selectedPerson"
       :is-open="isPersonDetailOpen"
       @close="closePersonDetail"
+      @open-film="handleOpenFilmFromPerson"
     />
     
     <FilmDetail
