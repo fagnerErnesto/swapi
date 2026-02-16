@@ -22,6 +22,7 @@
         "ziggy-js": "^2.6.0"
     },
     "dependencies": {
-        "@headlessui/vue": "^1.7.23"
+        "@headlessui/vue": "^1.7.23",
+        "vuex": "^4.0.2"
     }
 }
