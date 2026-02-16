@@ -17,6 +17,14 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [
             \App\Http\Middleware\HandleInertiaRequests::class,
+            \App\Http\Middleware\ClearLegacyCookies::class,
+        ]);
+
+        // Exclude auth routes from CSRF verification - they handle their own security
+        $middleware->validateCsrfTokens(except: [
+            'login',
+            'register',
+            'logout',
         ]);
 
         $middleware->api(prepend: [

@@ -146,7 +146,20 @@ class AuthController extends Controller
         // Regenerate CSRF token to prevent CSRF attacks on new session
         $request->session()->regenerateToken();
 
-        // Redirect to home page
-        return redirect()->route('home');
+        // Get the session cookie name
+        $sessionCookie = config('session.cookie');
+        
+        // Clear session and XSRF cookies to prevent stale token issues
+        $response = redirect()->route('home');
+        $response->withCookie(cookie()->forget($sessionCookie));
+        $response->withCookie(cookie()->forget('XSRF-TOKEN'));
+        
+        // Clear any legacy session cookie names that might be conflicting
+        $legacyCookies = ['lawn-app-session', 'lawnstarter-app-session'];
+        foreach ($legacyCookies as $legacyCookie) {
+            $response->withCookie(cookie()->forget($legacyCookie));
+        }
+
+        return $response;
     }
 }
