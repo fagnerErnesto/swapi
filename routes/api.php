@@ -15,7 +15,7 @@ Route::get('/health', function () {
 
 Route::prefix('v1')
 ->group(function () {
-    Route::middleware('auth:api')->group(function () {
+    Route::middleware('auth:sanctum')->group(function () {
         // T060-T062: Search logs API endpoints
         Route::prefix('search-logs')->group(function () {
             // IMPORTANT: Specific routes must come BEFORE parameterized routes
@@ -33,14 +33,15 @@ Route::prefix('v1')
         Route::post('/login', [AuthController::class, 'login']);
 
         // Protected routes (require authentication)
-        Route::middleware('auth:api')->group(function () {
+        Route::middleware('auth:sanctum')->group(function () {
             Route::post('/logout', [AuthController::class, 'logout']);
             Route::get('/user', [AuthController::class, 'getCurrentUser']);
         });
     });
 
     // SWAPI routes (Star Wars API integration) - Require authentication
-    Route::middleware('auth:api')->prefix('swapi')->group(function () {
+    // Using auth:sanctum to support both session-based (SPA) and token-based authentication
+    Route::middleware('auth:sanctum')->prefix('swapi')->group(function () {
         // People endpoints
         // GET /api/v1/swapi/people?name=Luke&page=1&limit=10&extended=true
         Route::get('/people', [PeopleController::class, 'index']);

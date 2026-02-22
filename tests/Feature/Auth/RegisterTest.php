@@ -58,6 +58,8 @@ class RegisterTest extends TestCase
      */
     public function test_registration_fails_with_duplicate_email(): void
     {
+        $initialUserCount = User::count();
+        
         // Create existing user
         User::factory()->create([
             'email' => 'existing@example.com',
@@ -80,8 +82,8 @@ class RegisterTest extends TestCase
         // Assert user was not authenticated
         $this->assertGuest();
         
-        // Assert only one user exists (the original)
-        $this->assertCount(1, User::all());
+        // Assert only one user was added (the existing one, not the duplicate)
+        $this->assertCount($initialUserCount + 1, User::all());
     }
 
     /**
@@ -89,6 +91,8 @@ class RegisterTest extends TestCase
      */
     public function test_registration_fails_with_invalid_data(): void
     {
+        $initialUserCount = User::count();
+        
         // Test missing name
         $response = $this->withSession(['_token' => 'test-token'])
             ->post('/register', [
@@ -152,8 +156,8 @@ class RegisterTest extends TestCase
             ]);
         $response->assertSessionHasErrors(['password']);
 
-        // Assert no users were created
-        $this->assertDatabaseCount('users', 0);
+        // Assert no new users were created
+        $this->assertCount($initialUserCount, User::all());
         $this->assertGuest();
     }
 
