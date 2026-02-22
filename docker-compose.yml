@@ -96,6 +96,46 @@ services:
     networks:
       - lawnapp-network
 
+  queue:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lawnapp-queue
+    restart: unless-stopped
+    working_dir: /var/www/html
+    command: ["php", "artisan", "queue:work", "--tries=3", "--timeout=60"]
+    volumes:
+      - ./:/var/www/html
+      - vendor-data:/var/www/html/vendor
+      - node-modules-data:/var/www/html/node_modules
+      - build-data:/var/www/html/public/build
+    environment:
+      - APP_ENV=${APP_ENV:-local}
+      - APP_DEBUG=${APP_DEBUG:-true}
+      - DB_CONNECTION=${DB_CONNECTION:-mysql}
+      - DB_HOST=${DB_HOST:-mysql}
+      - DB_PORT=3306
+      - DB_DATABASE=${DB_DATABASE:-lawnapp}
+      - DB_USERNAME=${DB_USERNAME:-lawnapp}
+      - DB_PASSWORD=${DB_PASSWORD:-secret}
+      - MAIL_MAILER=${MAIL_MAILER:-smtp}
+      - MAIL_HOST=${MAIL_HOST:-mailhog}
+      - MAIL_PORT=${MAIL_PORT:-1025}
+      - MAIL_USERNAME=${MAIL_USERNAME:-null}
+      - MAIL_PASSWORD=${MAIL_PASSWORD:-null}
+      - MAIL_ENCRYPTION=${MAIL_ENCRYPTION:-null}
+      - MAIL_FROM_ADDRESS=${MAIL_FROM_ADDRESS:-noreply@lawnapp.local}
+      - MAIL_FROM_NAME=${MAIL_FROM_NAME:-LawnStarter App}
+    networks:
+      - lawnapp-network
+    depends_on:
+      php:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
 networks:
   lawnapp-network:
     driver: bridge

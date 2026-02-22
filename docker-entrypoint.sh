@@ -2,6 +2,13 @@
 # Exit immediately on error, but handle expected failures gracefully
 set -e
 
+# If running as a queue worker, skip setup and go straight to the command.
+# The php service runs setup first and its healthcheck gates this container via depends_on.
+if [[ "$1 $2" == "php artisan" && "$3" == "queue:work" ]]; then
+    echo "🔄 Starting queue worker..."
+    exec "$@"
+fi
+
 echo "🚀 Starting LawnStarter App Backend Setup..."
 
 # Function to handle non-critical failures gracefully
