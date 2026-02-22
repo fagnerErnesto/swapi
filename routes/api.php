@@ -14,7 +14,16 @@ Route::get('/health', function () {
 
 Route::prefix('v1')
 ->group(function () {
-    Route::middleware('auth:api')->group(function () {});
+    Route::middleware('auth:api')->group(function () {
+        // T060-T062: Search logs API endpoints
+        Route::prefix('search-logs')->group(function () {
+            // IMPORTANT: Specific routes must come BEFORE parameterized routes
+            Route::get('/metrics', [SearchLogController::class, 'metrics']);
+            Route::get('/popular-queries', [SearchLogController::class, 'popularQueries']);
+            Route::get('/{id}', [SearchLogController::class, 'show']);
+            Route::get('/', [SearchLogController::class, 'index']);
+        });
+    });
 
     // Authentication routes
     Route::prefix('auth')->group(function () {
