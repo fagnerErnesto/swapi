@@ -2,9 +2,9 @@
 
 namespace App\Services\Swapi;
 
-use App\DataTransferObjects\Swapi\PersonDTO;
-use App\Http\Responses\Swapi\PaginatedResponse;
-use App\Http\Responses\Swapi\PersonResponse;
+use App\DTO\Swapi\PersonDTO;
+use App\Http\Resources\Swapi\PaginatedResource;
+use App\Http\Resources\Swapi\PersonResource;
 use Illuminate\Http\Client\RequestException;
 
 class PeopleService
@@ -22,10 +22,10 @@ class PeopleService
      *
      * @param int|string $id
      * @param bool $extended
-     * @return PersonResponse
+     * @return PersonResource
      * @throws RequestException
      */
-    public function getById(int|string $id, bool $extended = false): PersonResponse
+    public function getById(int|string $id, bool $extended = false): PersonResource
     {
         $response = $this->client->getById($this->resource, $id, $extended);
         $response->throw();
@@ -33,7 +33,7 @@ class PeopleService
         $data = $response->json();
         $person = PersonDTO::fromApiResponse($data['result'] ?? []);
 
-        return PersonResponse::fromApiResponse($person->toArray());
+        return new PersonResource($person->toArray());
     }
 
     /**
@@ -43,7 +43,7 @@ class PeopleService
      * @param int $page
      * @param int $limit
      * @param bool $extended
-     * @return PaginatedResponse
+     * @return PaginatedResource
      * @throws RequestException
      */
     public function search(
@@ -51,7 +51,7 @@ class PeopleService
         int $page = 1,
         int $limit = 10,
         bool $extended = false
-    ): PaginatedResponse {
+    ): PaginatedResource {
         $searchParams = [];
         if ($name !== null && $name !== '') {
             $searchParams['name'] = $name;
@@ -72,7 +72,7 @@ class PeopleService
             $data[$resultsKey] ?? []
         );
 
-        return PaginatedResponse::fromApiResponse($data, $people);
+        return PaginatedResource::fromApiResponse($data, $people);
     }
 
     /**
@@ -81,10 +81,10 @@ class PeopleService
      * @param int $page
      * @param int $limit
      * @param bool $extended
-     * @return PaginatedResponse
+     * @return PaginatedResource
      * @throws RequestException
      */
-    public function getAll(int $page = 1, int $limit = 10, bool $extended = false): PaginatedResponse
+    public function getAll(int $page = 1, int $limit = 10, bool $extended = false): PaginatedResource
     {
         return $this->search(null, $page, $limit, $extended);
     }

@@ -1,8 +1,9 @@
 <?php
 
-use App\Http\Controllers\Api\FilmsController;
-use App\Http\Controllers\Api\PeopleController;
 use App\Http\Controllers\Api\v1\AuthController;
+use App\Http\Controllers\Api\v1\FilmsController;
+use App\Http\Controllers\Api\v1\PeopleController;
+use App\Http\Controllers\Api\v1\SearchLogController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health', function () {
@@ -39,7 +40,7 @@ Route::prefix('v1')
     });
 
     // SWAPI routes (Star Wars API integration) - Require authentication
-    Route::middleware('auth')->prefix('swapi')->group(function () {
+    Route::middleware('auth:api')->prefix('swapi')->group(function () {
         // People endpoints
         // GET /api/v1/swapi/people?name=Luke&page=1&limit=10&extended=true
         Route::get('/people', [PeopleController::class, 'index']);
