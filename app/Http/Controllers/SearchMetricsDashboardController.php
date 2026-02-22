@@ -33,6 +33,7 @@ class SearchMetricsDashboardController extends Controller
         $slowQueries = $this->analyticsService->getSlowQueries(2000, 10);
         $totalSearches = $this->repository->getTotalCount();
         $searchVolumeData = $this->repository->getSearchVolumeByDate(7);
+        $searchVolumeByType = $this->repository->getSearchVolumeByDateAndType(7);
         $hourlyVolumeData = $this->repository->getSearchVolumeByHour();
         $hourlyTopQueries = $this->repository->getTopQueriesByHour(3);
 
@@ -47,6 +48,7 @@ class SearchMetricsDashboardController extends Controller
                 'date' => $item->date,
                 'count' => (int) $item->count,
             ])->toArray(),
+            'searchVolumeByType' => $searchVolumeByType,
             'hourlyVolumeData' => $hourlyVolumeData,
             'hourlyTopQueries' => $hourlyTopQueries,
         ]);

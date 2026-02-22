@@ -17,12 +17,14 @@ interface Props {
   zeroResultRate: number;
   popularQueries: Array<{
     query_string: string;
+    search_type: string;
     search_count: number;
     avg_execution_time?: number;
   }>;
   slowQueries: Array<{
     id: number;
     query_string: string;
+    search_type: string;
     execution_time: number;
   }>;
   totalSearches: number;
@@ -30,6 +32,7 @@ interface Props {
     date: string;
     count: number;
   }>;
+  searchVolumeByType: Record<string, Array<{ date: string; count: number }>>;
   hourlyVolumeData: Array<{
     hour: number;
     count: number;
@@ -106,6 +109,11 @@ const zeroResultRateDisplay = computed(() => {
         />
       </div>
 
+      <!-- Search Volume: stacked by type -->
+      <div class="mb-8">
+        <SearchVolumeChart :data="searchVolumeData" :by-type="searchVolumeByType" />
+      </div>
+
       <!-- Hourly Activity Section -->
       <div class="mb-8">
         <HourlyActivityChart
@@ -131,6 +139,9 @@ const zeroResultRateDisplay = computed(() => {
                     Query
                   </th>
                   <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Type
+                  </th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                     Execution Time
                   </th>
                 </tr>
@@ -140,7 +151,12 @@ const zeroResultRateDisplay = computed(() => {
                   <td class="px-6 py-4 text-sm text-gray-900">
                     {{ query.query_string }}
                   </td>
-                  <td class="px-6 py-4 text-sm text-gray-900">
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-indigo-100 text-indigo-800">
+                      {{ query.search_type }}
+                    </span>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                     {{ formatDuration(query.execution_time) }}
                   </td>
                 </tr>
@@ -148,11 +164,6 @@ const zeroResultRateDisplay = computed(() => {
             </table>
           </div>
         </div>
-      </div>
-
-      <!-- Search Volume Chart -->
-      <div class="mb-8">
-        <SearchVolumeChart :data="searchVolumeData" />
       </div>
     </div>
   </App>

@@ -213,6 +213,35 @@ class SearchLogRepository
     }
 
     /**
+     * Get search volume grouped by date and search_type.
+     *
+     * @return array<string, array<int, array{date: string, count: int}>>
+     */
+    public function getSearchVolumeByDateAndType(int $days = 7): array
+    {
+        $startDate = now()->subDays($days)->startOfDay();
+
+        $rows = SearchLog::query()
+            ->select(
+                DB::raw('DATE(created_at) as date'),
+                'search_type',
+                DB::raw('COUNT(*) as count')
+            )
+            ->where('created_at', '>=', $startDate)
+            ->groupBy('date', 'search_type')
+            ->orderBy('date', 'asc')
+            ->get();
+
+        return $rows
+            ->groupBy('search_type')
+            ->map(fn ($items) => $items->map(fn ($item) => [
+                'date'  => $item->date,
+                'count' => (int) $item->count,
+            ])->values()->all())
+            ->all();
+    }
+
+    /**
      * Get search volume grouped by hour of day (0–23), across all data.
      *
      * @return array<int, array{hour: int, count: int}>

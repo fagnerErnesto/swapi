@@ -40,6 +40,7 @@ class SearchAnalyticsService
     {
         $query = SearchLog::select([
             'query_string',
+            'search_type',
             DB::raw('COUNT(*) as search_count'),
             DB::raw('COUNT(DISTINCT user_id) as unique_users'),
             DB::raw('AVG(execution_time) as average_execution_time'),
@@ -47,7 +48,7 @@ class SearchAnalyticsService
             DB::raw('MIN(created_at) as first_searched_at'),
             DB::raw('MAX(created_at) as last_searched_at'),
         ])
-            ->groupBy('query_string')
+            ->groupBy('query_string', 'search_type')
             ->orderBy('search_count', 'desc')
             ->limit($limit);
 
@@ -66,6 +67,7 @@ class SearchAnalyticsService
         return $query->get()->map(function ($item) {
             return [
                 'query_string' => $item->query_string,
+                'search_type' => $item->search_type,
                 'search_count' => (int) $item->search_count,
                 'unique_users' => (int) $item->unique_users,
                 'average_execution_time' => round((float) $item->average_execution_time, 2),

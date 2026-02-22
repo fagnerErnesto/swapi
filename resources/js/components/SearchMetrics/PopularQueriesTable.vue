@@ -3,6 +3,7 @@
 import { formatDuration } from '@/utils/formatDuration';
 interface QueryData {
   query_string: string;
+  search_type: string;
   search_count: number;
   avg_execution_time?: number;
 }
@@ -38,6 +39,9 @@ const displayedQueries = props.queries.slice(0, 10);
               Query
             </th>
             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              Type
+            </th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
               Search Count
             </th>
             <th 
@@ -59,6 +63,11 @@ const displayedQueries = props.queries.slice(0, 10);
             </td>
             <td class="px-6 py-4 text-sm font-medium text-gray-900">
               {{ query.query_string }}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+              <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-indigo-100 text-indigo-800">
+                {{ query.search_type }}
+              </span>
             </td>
             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
               {{ query.search_count }}
