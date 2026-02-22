@@ -2,9 +2,10 @@
 import { computed } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
 import App from '@/Pages/App.vue';
-import MetricsCard from '@/Components/SearchMetrics/MetricsCard.vue';
-import SearchVolumeChart from '@/Components/SearchMetrics/SearchVolumeChart.vue';
-import PopularQueriesTable from '@/Components/SearchMetrics/PopularQueriesTable.vue';
+import MetricsCard from '@/components/SearchMetrics/MetricsCard.vue';
+import SearchVolumeChart from '@/components/SearchMetrics/SearchVolumeChart.vue';
+import PopularQueriesTable from '@/components/SearchMetrics/PopularQueriesTable.vue';
+import HourlyActivityChart from '@/components/SearchMetrics/HourlyActivityChart.vue';
 import { formatDuration } from '@/utils/formatDuration';
 
 // Props from Inertia (from SearchMetricsDashboardController)
@@ -28,6 +29,14 @@ interface Props {
   searchVolumeData: Array<{
     date: string;
     count: number;
+  }>;
+  hourlyVolumeData: Array<{
+    hour: number;
+    count: number;
+  }>;
+  hourlyTopQueries: Array<{
+    hour: number;
+    top_queries: Array<{ query_string: string; count: number }>;
   }>;
 }
 
@@ -99,7 +108,10 @@ const zeroResultRateDisplay = computed(() => {
 
       <!-- Hourly Activity Section -->
       <div class="mb-8">
-        <SearchVolumeChart :data="searchVolumeData" />
+        <HourlyActivityChart
+          :volume-data="hourlyVolumeData"
+          :top-queries-data="hourlyTopQueries"
+        />
       </div>
 
       <!-- Popular Queries Table -->
@@ -136,6 +148,11 @@ const zeroResultRateDisplay = computed(() => {
             </table>
           </div>
         </div>
+      </div>
+
+      <!-- Search Volume Chart -->
+      <div class="mb-8">
+        <SearchVolumeChart :data="searchVolumeData" />
       </div>
     </div>
   </App>
