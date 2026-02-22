@@ -2,9 +2,12 @@
 
 namespace App\Providers;
 
+use App\Models\SearchLog;
+use App\Policies\SearchLogPolicy;
 use App\Services\Swapi\FilmsService;
 use App\Services\Swapi\PeopleService;
 use App\Services\Swapi\SwapiClient;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -34,6 +37,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Register SearchLog policy
+        Gate::policy(SearchLog::class, SearchLogPolicy::class);
     }
 }

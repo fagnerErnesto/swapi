@@ -21,7 +21,7 @@ class SwapiIntegrationTest extends TestCase
     public function test_people_endpoint_returns_paginated_results(): void
     {
         $user = User::factory()->create();
-        $this->actingAs($user, 'web');
+        $this->actingAs($user, 'api');
 
         // Mock the HTTP client
         Http::fake([
@@ -95,7 +95,7 @@ class SwapiIntegrationTest extends TestCase
     public function test_people_search_by_name(): void
     {
         $user = User::factory()->create();
-        $this->actingAs($user, 'web');
+        $this->actingAs($user, 'api');
 
         Http::fake([
             'https://www.swapi.tech/api/people*' => Http::response([
@@ -130,7 +130,7 @@ class SwapiIntegrationTest extends TestCase
     public function test_films_endpoint_returns_paginated_results(): void
     {
         $user = User::factory()->create();
-        $this->actingAs($user, 'web');
+        $this->actingAs($user, 'api');
 
         Http::fake([
             'https://www.swapi.tech/api/films*' => Http::response([
@@ -188,7 +188,7 @@ class SwapiIntegrationTest extends TestCase
     public function test_films_search_by_title(): void
     {
         $user = User::factory()->create();
-        $this->actingAs($user, 'web');
+        $this->actingAs($user, 'api');
 
         Http::fake([
             'https://www.swapi.tech/api/films*' => Http::response([
@@ -223,7 +223,7 @@ class SwapiIntegrationTest extends TestCase
      */
     public function test_get_person_by_id(): void
     {        $user = User::factory()->create();
-        $this->actingAs($user, 'web');
+        $this->actingAs($user, 'api');
         Http::fake([
             'https://www.swapi.tech/api/people/1' => Http::response([
                 'message' => 'ok',
@@ -256,7 +256,7 @@ class SwapiIntegrationTest extends TestCase
      */
     public function test_get_film_by_id(): void
     {        $user = User::factory()->create();
-        $this->actingAs($user, 'web');
+        $this->actingAs($user, 'api');
         Http::fake([
             'https://www.swapi.tech/api/films/1' => Http::response([
                 'message' => 'ok',
@@ -288,7 +288,7 @@ class SwapiIntegrationTest extends TestCase
     public function test_extended_parameter_is_passed(): void
     {
         $user = User::factory()->create();
-        $this->actingAs($user, 'web');
+        $this->actingAs($user, 'api');
 
         Http::fake([
             'https://www.swapi.tech/api/people/*' => Http::response([
