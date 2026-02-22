@@ -1,8 +1,11 @@
 <?php
 
-namespace App\Http\Responses\Swapi;
+namespace App\Http\Resources\Swapi;
 
-class PaginatedResponse extends SwapiResponse
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class PaginatedResource extends JsonResource
 {
     public function __construct(
         protected array $data,
@@ -13,9 +16,16 @@ class PaginatedResponse extends SwapiResponse
         protected int $currentPage,
         protected int $perPage
     ) {
+        parent::__construct($data);
     }
 
-    public function toArray(): array
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  Request  $request
+     * @return array
+     */
+    public function toArray(Request $request): array
     {
         return [
             'data' => $this->data,
