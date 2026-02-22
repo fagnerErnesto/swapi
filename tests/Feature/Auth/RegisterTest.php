@@ -13,7 +13,7 @@ class RegisterTest extends TestCase
     use RefreshDatabase;
 
     /**
-     * T011: Test that the registration page is rendered
+     * Test that the registration page is rendered
      */
     public function test_registration_page_is_rendered(): void
     {
@@ -24,7 +24,7 @@ class RegisterTest extends TestCase
     }
 
     /**
-     * T012: Test that a user can register with valid data
+     * Test that a user can register with valid data
      */
     public function test_user_can_register_with_valid_data(): void
     {
@@ -54,7 +54,7 @@ class RegisterTest extends TestCase
     }
 
     /**
-     * T013: Test that registration fails with duplicate email
+     * Test that registration fails with duplicate email
      */
     public function test_registration_fails_with_duplicate_email(): void
     {
@@ -87,7 +87,7 @@ class RegisterTest extends TestCase
     }
 
     /**
-     * T014: Test that registration fails with invalid data
+     * Test that registration fails with invalid data
      */
     public function test_registration_fails_with_invalid_data(): void
     {
@@ -162,7 +162,7 @@ class RegisterTest extends TestCase
     }
 
     /**
-     * T015: Test that authenticated user is redirected from register page
+     * Test that authenticated user is redirected from register page
      */
     public function test_authenticated_user_is_redirected_from_register_page(): void
     {

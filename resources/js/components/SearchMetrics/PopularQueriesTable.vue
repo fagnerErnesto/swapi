@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// T084: PopularQueriesTable component for displaying top queries
+// PopularQueriesTable component for displaying top queries
 import { formatDuration } from '@/utils/formatDuration';
 interface QueryData {
   query_string: string;
@@ -21,12 +21,12 @@ const displayedQueries = props.queries.slice(0, 10);
   <div class="bg-white rounded-lg shadow p-6">
     <h2 class="text-xl font-bold text-gray-900 mb-6">Popular Queries</h2>
     
-    <!-- T088: Empty state -->
+    <!-- Empty state -->
     <div v-if="queries.length === 0" class="text-center py-12 text-gray-500">
       No popular queries found
     </div>
 
-    <!-- T088: Table display -->
+    <!-- Table display -->
     <div v-else class="overflow-x-auto">
       <table class="min-w-full divide-y divide-gray-200">
         <thead>

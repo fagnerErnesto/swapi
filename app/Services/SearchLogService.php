@@ -9,7 +9,7 @@ use App\Jobs\LogSearchQueryJob;
 use Illuminate\Support\Facades\Log;
 
 /**
- * T009 / T025-T030: SearchLogService
+ * SearchLogService
  *
  * Business logic for search query logging.
  * Wraps all logging in a try-catch to guarantee zero impact on search operations.

@@ -14,7 +14,7 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 
 /**
- * T008 / T021-T024: LogSearchQueryJob
+ * LogSearchQueryJob
  *
  * Asynchronously persists search execution data to the search_logs table.
  * Configured with 3 retries, 60s timeout, and exponential backoff to

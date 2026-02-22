@@ -3,7 +3,7 @@ import { mount } from '@vue/test-utils';
 import SearchVolumeChart from './SearchVolumeChart.vue';
 
 /**
- * T072: Component test for SearchVolumeChart.vue
+ * Component test for SearchVolumeChart.vue
  * Tests chart component rendering with data
  */
 describe('SearchMetrics/SearchVolumeChart.vue', () => {

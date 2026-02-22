@@ -29,11 +29,11 @@ Route::get('/', function () {
 |--------------------------------------------------------------------------
 */
 Route::middleware('guest')->group(function () {
-    // Registration routes - T022: User Story 1 (Registration)
+    // Registration routes - : User Story 1 (Registration)
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'register']);
     
-    // Login routes - T041: User Story 2 (Login)
+    // Login routes - : User Story 2 (Login)
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
 });
@@ -44,10 +44,10 @@ Route::middleware('guest')->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth')->group(function () {
-    // Logout route - T056: User Story 3 (Logout)
+    // Logout route - : User Story 3 (Logout)
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     
-    // T079-T080: Search Metrics Dashboard route (authenticated users only)
+    //Search Metrics Dashboard route (authenticated users only)
     Route::get('/search-metrics', [SearchMetricsDashboardController::class, 'index'])->name('search-metrics.index');
 });
 

@@ -11,7 +11,7 @@ class LoginTest extends TestCase
     use RefreshDatabase;
 
     /**
-     * T030: Test login page is rendered
+     * Test login page is rendered
      */
     public function test_login_page_is_rendered(): void
     {
@@ -22,7 +22,7 @@ class LoginTest extends TestCase
     }
 
     /**
-     * T031: Test user can login with valid credentials
+     * Test user can login with valid credentials
      */
     public function test_user_can_login_with_valid_credentials(): void
     {
@@ -48,7 +48,7 @@ class LoginTest extends TestCase
     }
 
     /**
-     * T032: Test login fails with invalid credentials
+     * Test login fails with invalid credentials
      */
     public function test_login_fails_with_invalid_credentials(): void
     {
@@ -74,7 +74,7 @@ class LoginTest extends TestCase
     }
 
     /**
-     * T033: Test login fails with missing fields
+     * Test login fails with missing fields
      */
     public function test_login_fails_with_missing_fields(): void
     {
@@ -109,7 +109,7 @@ class LoginTest extends TestCase
     }
 
     /**
-     * T034: Test authenticated user is redirected from login page
+     * Test authenticated user is redirected from login page
      */
     public function test_authenticated_user_is_redirected_from_login_page(): void
     {

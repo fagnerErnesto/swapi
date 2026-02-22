@@ -8,7 +8,7 @@ use App\DTO\SearchLogData;
 use Tests\TestCase;
 
 /**
- * T011: Unit tests for SearchLogData DTO
+ * Unit tests for SearchLogData DTO
  *
  * Tests: construction, query truncation at 5000 chars, error message truncation at 500 chars, toArray
  */

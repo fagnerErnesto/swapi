@@ -16,7 +16,7 @@ Route::get('/health', function () {
 Route::prefix('v1')
 ->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
-        // T060-T062: Search logs API endpoints
+        //Search logs API endpoints
         Route::prefix('search-logs')->group(function () {
             // IMPORTANT: Specific routes must come BEFORE parameterized routes
             Route::get('/metrics', [SearchLogController::class, 'metrics']);

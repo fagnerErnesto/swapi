@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\DTO;
 
 /**
- * T006 / T019: SearchLogData DTO
+ * SearchLogData DTO
  *
  * Transfers search execution data from service to queued job.
  * Handles query truncation (5000 chars) and error message truncation (500 chars).

@@ -16,7 +16,7 @@ vi.mock('@inertiajs/vue3', () => ({
   },
 }));
 
-describe('Register.vue - T017: Component Rendering Tests', () => {
+describe('Register.vue - : Component Rendering Tests', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     
@@ -102,7 +102,7 @@ describe('Register.vue - T017: Component Rendering Tests', () => {
   });
 });
 
-describe('Register.vue - T018: Form Submission Tests', () => {
+describe('Register.vue - : Form Submission Tests', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     
@@ -200,7 +200,7 @@ describe('Register.vue - T018: Form Submission Tests', () => {
   });
 });
 
-describe('Register.vue - T019: Validation Error Display Tests', () => {
+describe('Register.vue - : Validation Error Display Tests', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     

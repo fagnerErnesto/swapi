@@ -11,7 +11,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
- * T063-T067: SearchAnalyticsService
+ *SearchAnalyticsService
  *
  * Provides complex analytics queries for search log data.
  * Handles all statistical calculations and aggregations.
@@ -23,7 +23,7 @@ class SearchAnalyticsService
     ) {}
 
     /**
-     * T064: Get slow queries above a threshold.
+     * Get slow queries above a threshold.
      */
     public function getSlowQueries(float $thresholdMs = 2000.0, int $limit = 10): Collection
     {
@@ -34,7 +34,7 @@ class SearchAnalyticsService
     }
 
     /**
-     * T065: Get popular search terms with frequency counts.
+     * Get popular search terms with frequency counts.
      */
     public function getPopularSearchTerms(int $limit = 10, ?string $searchType = null, ?string $fromDate = null, ?string $toDate = null): array
     {
@@ -77,7 +77,7 @@ class SearchAnalyticsService
     }
 
     /**
-     * T066: Get average execution time grouped by search type.
+     * Get average execution time grouped by search type.
      */
     public function getAverageExecutionTimeByType(?string $fromDate = null, ?string $toDate = null): array
     {
@@ -102,7 +102,7 @@ class SearchAnalyticsService
     }
 
     /**
-     * T067: Calculate the percentage of searches with zero results.
+     * Calculate the percentage of searches with zero results.
      */
     public function getZeroResultRate(?string $fromDate = null, ?string $toDate = null): float
     {

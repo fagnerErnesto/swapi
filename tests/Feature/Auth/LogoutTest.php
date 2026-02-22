@@ -13,7 +13,7 @@ class LogoutTest extends TestCase
     use RefreshDatabase;
 
     /**
-     * T049: Test authenticated user can logout
+     * Test authenticated user can logout
      */
     public function test_authenticated_user_can_logout(): void
     {
@@ -35,7 +35,7 @@ class LogoutTest extends TestCase
     }
 
     /**
-     * T050: Test logout invalidates session
+     * Test logout invalidates session
      */
     public function test_logout_invalidates_session(): void
     {
@@ -60,7 +60,7 @@ class LogoutTest extends TestCase
     }
 
     /**
-     * T051: Test logout regenerates CSRF token
+     * Test logout regenerates CSRF token
      */
     public function test_logout_regenerates_csrf_token(): void
     {
@@ -88,7 +88,7 @@ class LogoutTest extends TestCase
     }
 
     /**
-     * T052: Test logout redirects to home page
+     * Test logout redirects to home page
      */
     public function test_logout_redirects_to_home_page(): void
     {
@@ -110,7 +110,7 @@ class LogoutTest extends TestCase
     }
 
     /**
-     * T053: Test guest cannot access logout route
+     * Test guest cannot access logout route
      */
     public function test_guest_cannot_access_logout_route(): void
     {

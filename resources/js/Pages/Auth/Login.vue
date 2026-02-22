@@ -3,7 +3,7 @@ import { onMounted, ref } from 'vue';
 import { useForm, Link } from '@inertiajs/vue3';
 import App from '@/Pages/App.vue';
 
-// T043: Form data structure using Inertia's useForm
+// Form data structure using Inertia's useForm
 const form = useForm({
   email: '',
   password: '',
@@ -16,7 +16,7 @@ onMounted(() => {
   emailInput.value?.focus();
 });
 
-// T044: Submit handler with Inertia POST
+// Submit handler with Inertia POST
 const submit = () => {
   form.post('/login', {
     preserveScroll: true,

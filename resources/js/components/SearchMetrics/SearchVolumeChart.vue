@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
-// T083: SearchVolumeChart component using CSS bar chart
+// SearchVolumeChart component using CSS bar chart
 interface ChartData {
   date: string;
   count: number;
@@ -36,7 +36,7 @@ const getBarHeight = (count: number): number => {
   <div class="bg-white rounded-lg shadow p-6">
     <h2 class="text-xl font-bold text-gray-900 mb-6">Search Volume</h2>
     
-    <!-- T087: Chart display -->
+    <!-- Chart display -->
     <div v-if="data.length === 0" class="text-center py-12 text-gray-500">
       No data available
     </div>

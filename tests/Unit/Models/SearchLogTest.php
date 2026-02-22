@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Tests\TestCase;
 
 /**
- * T010: Unit tests for SearchLog model
+ * Unit tests for SearchLog model
  *
  * Tests: relationships, casts, fillable attributes
  */

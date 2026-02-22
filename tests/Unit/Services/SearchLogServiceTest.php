@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Queue;
 use Tests\TestCase;
 
 /**
- * T013: Unit tests for SearchLogService
+ * Unit tests for SearchLogService
  *
  * Tests: dispatches job, non-blocking on error, execution time helpers, error status helpers
  */

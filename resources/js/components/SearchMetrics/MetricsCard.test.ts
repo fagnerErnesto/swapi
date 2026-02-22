@@ -3,7 +3,7 @@ import { mount } from '@vue/test-utils';
 import MetricsCard from './MetricsCard.vue';
 
 /**
- * T071: Component test for MetricsCard.vue
+ * Component test for MetricsCard.vue
  * Tests metrics card component rendering with different props
  */
 describe('SearchMetrics/MetricsCard.vue', () => {

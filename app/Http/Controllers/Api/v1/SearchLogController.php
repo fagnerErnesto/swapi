@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Gate;
 use OpenApi\Attributes as OA;
 
 /**
- * T049-T052, T055: SearchLogController
+ * SearchLogController
  *
  * API controller for search log retrieval and analytics.
  * Delegates to repository and service layers for data access and business logic.
@@ -32,7 +32,7 @@ class SearchLogController extends Controller
     ) {}
 
     /**
-     * T049: List search logs with filtering, sorting, and pagination.
+     * List search logs with filtering, sorting, and pagination.
      */
     #[OA\Get(
         path: '/api/v1/search-logs',
@@ -127,7 +127,7 @@ class SearchLogController extends Controller
         /** @var User $user */
         $user = $request->user();
 
-        // T055: Authorization - check if user can filter by user_id
+        // Authorization - check if user can filter by user_id
         if ($request->filled('user_id') && !Gate::allows('filterByUserId', SearchLog::class)) {
             abort(403, 'Unauthorized access to other users\' search logs.');
         }
@@ -146,7 +146,7 @@ class SearchLogController extends Controller
             sortOrder: $request->input('sort_order', 'desc')
         );
 
-        // T057: Eager loading to avoid N+1
+        // Eager loading to avoid N+1
         $perPage = min((int) $request->input('per_page', 50), 100);
 
         return new SearchLogCollection(
@@ -155,7 +155,7 @@ class SearchLogController extends Controller
     }
 
     /**
-     * T050: Show single search log.
+     * Show single search log.
      */
     #[OA\Get(
         path: '/api/v1/search-logs/{id}',
@@ -196,7 +196,7 @@ class SearchLogController extends Controller
     }
 
     /**
-     * T051: Get aggregated metrics.
+     * Get aggregated metrics.
      */
     #[OA\Get(
         path: '/api/v1/search-logs/metrics',
@@ -269,7 +269,7 @@ class SearchLogController extends Controller
     }
 
     /**
-     * T052: Get popular queries.
+     * Get popular queries.
      */
     #[OA\Get(
         path: '/api/v1/search-logs/popular-queries',

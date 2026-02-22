@@ -11,7 +11,7 @@ class SearchLogControllerTest extends TestCase
 {
     use RefreshDatabase;
 
-    // T041: Feature test for list endpoint
+    // Feature test for list endpoint
     public function test_list_search_logs_requires_authentication(): void
     {
         $response = $this->getJson('/api/v1/search-logs');
@@ -105,7 +105,7 @@ class SearchLogControllerTest extends TestCase
         $this->assertEquals(1000.00, $data[1]['execution_time']);
     }
 
-    // T042: Feature test for show endpoint
+    // Feature test for show endpoint
     public function test_show_search_log_requires_authentication(): void
     {
         $searchLog = SearchLog::factory()->create();
@@ -141,7 +141,7 @@ class SearchLogControllerTest extends TestCase
         $response->assertNotFound();
     }
 
-    // T043: Feature test for metrics endpoint
+    // Feature test for metrics endpoint
     public function test_metrics_endpoint_requires_authentication(): void
     {
         $response = $this->getJson('/api/v1/search-logs/metrics');
@@ -204,7 +204,7 @@ class SearchLogControllerTest extends TestCase
         $this->assertEquals(1, $response->json('data.total_searches'));
     }
 
-    // T044: Feature test for popular queries endpoint
+    // Feature test for popular queries endpoint
     public function test_popular_queries_endpoint_requires_authentication(): void
     {
         $response = $this->getJson('/api/v1/search-logs/popular-queries');
@@ -244,7 +244,7 @@ class SearchLogControllerTest extends TestCase
         $this->assertEquals(5, $data[0]['search_count']);
     }
 
-    // T045: Performance requirement test
+    // Performance requirement test
     public function test_90_day_query_completes_in_under_2_seconds(): void
     {
         $user = User::factory()->create();
@@ -273,7 +273,7 @@ class SearchLogControllerTest extends TestCase
         $this->assertLessThan(2.0, $executionTime, 'Query should complete in under 2 seconds');
     }
 
-    // T046: Authorization test
+    // Authorization test
     public function test_users_can_only_see_own_search_logs(): void
     {
         $user1 = User::factory()->create();

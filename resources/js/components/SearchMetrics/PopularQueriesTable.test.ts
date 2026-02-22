@@ -3,7 +3,7 @@ import { mount } from '@vue/test-utils';
 import PopularQueriesTable from './PopularQueriesTable.vue';
 
 /**
- * T073: Component test for PopularQueriesTable.vue
+ * Component test for PopularQueriesTable.vue
  * Tests table component rendering with query data
  */
 describe('SearchMetrics/PopularQueriesTable.vue', () => {

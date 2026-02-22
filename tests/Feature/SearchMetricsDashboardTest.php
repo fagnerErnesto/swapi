@@ -11,7 +11,7 @@ use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 /**
- * T074: Feature test for search metrics dashboard
+ * Feature test for search metrics dashboard
  * Tests dashboard route, Inertia response, authorization, and metrics data
  */
 class SearchMetricsDashboardTest extends TestCase

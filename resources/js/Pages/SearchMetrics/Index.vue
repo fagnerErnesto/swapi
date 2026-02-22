@@ -7,7 +7,7 @@ import SearchVolumeChart from '@/Components/SearchMetrics/SearchVolumeChart.vue'
 import PopularQueriesTable from '@/Components/SearchMetrics/PopularQueriesTable.vue';
 import { formatDuration } from '@/utils/formatDuration';
 
-// T081: Props from Inertia (from SearchMetricsDashboardController)
+// Props from Inertia (from SearchMetricsDashboardController)
 interface Props {
   averageExecutionTimeByType: Array<{
     search_type: string;
@@ -33,7 +33,7 @@ interface Props {
 
 const props = defineProps<Props>();
 
-// T086: Format average execution time for display
+// Format average execution time for display
 const avgTimeDisplay = computed(() => {
   return props.averageExecutionTimeByType.map(item => ({
     type: item.search_type,
@@ -41,7 +41,7 @@ const avgTimeDisplay = computed(() => {
   }));
 });
 
-// T089: Format zero result rate for display
+// Format zero result rate for display
 const zeroResultRateDisplay = computed(() => {
   return `${props.zeroResultRate.toFixed(1)}%`;
 });
@@ -51,7 +51,7 @@ const zeroResultRateDisplay = computed(() => {
   <App>
     <Head title="Search Metrics Dashboard" />
     
-    <!-- T097: Breadcrumb navigation -->
+    <!-- Breadcrumb navigation -->
     <div class="container mx-auto px-4 py-4">
       <nav class="text-sm text-gray-600">
         <Link href="/" class="hover:text-gray-900">Home</Link>
@@ -68,9 +68,9 @@ const zeroResultRateDisplay = computed(() => {
         <p class="mt-2 text-gray-600">Overview of search performance and usage patterns</p>
       </div>
 
-      <!-- T092: Responsive grid for metric cards -->
+      <!-- Responsive grid for metric cards -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <!-- T086: Total Searches Card -->
+        <!-- Total Searches Card -->
         <MetricsCard
           title="Total Searches"
           :value="totalSearches"
@@ -78,7 +78,7 @@ const zeroResultRateDisplay = computed(() => {
           color="blue"
         />
 
-        <!-- T089: Zero Result Rate Card -->
+        <!-- Zero Result Rate Card -->
         <MetricsCard
           title="Zero Result Rate"
           :value="zeroResultRateDisplay"
@@ -86,7 +86,7 @@ const zeroResultRateDisplay = computed(() => {
           color="orange"
         />
 
-        <!-- T086: Average execution time cards (one per type) -->
+        <!-- Average execution time cards (one per type) -->
         <MetricsCard
           v-for="item in avgTimeDisplay"
           :key="item.type"
@@ -97,12 +97,12 @@ const zeroResultRateDisplay = computed(() => {
         />
       </div>
 
-      <!-- T087: Search Volume Chart -->
+      <!-- Hourly Activity Section -->
       <div class="mb-8">
         <SearchVolumeChart :data="searchVolumeData" />
       </div>
 
-      <!-- T088: Popular Queries Table -->
+      <!-- Popular Queries Table -->
       <div class="mb-8">
         <PopularQueriesTable :queries="popularQueries" />
       </div>

@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * T005 / T018: SearchLog Eloquent model
+ * SearchLog Eloquent model
  *
  * Represents a single search operation persisted in the search_logs table.
  *

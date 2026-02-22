@@ -18,7 +18,7 @@ vi.mock('@inertiajs/vue3', () => ({
 }));
 
 /**
- * T070: Component test for SearchMetricsIndex.vue
+ * Component test for SearchMetricsIndex.vue
  * Tests dashboard page component rendering and props
  */
 describe('SearchMetrics/Index.vue', () => {

@@ -17,9 +17,9 @@ vi.mock('@inertiajs/vue3', () => ({
 }));
 
 /**
- * T036: Login.vue Component Rendering Tests
+ * Login.vue Component Rendering Tests
  */
-describe('Login.vue - T036: Component Rendering Tests', () => {
+describe('Login.vue - : Component Rendering Tests', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     
@@ -100,9 +100,9 @@ describe('Login.vue - T036: Component Rendering Tests', () => {
 });
 
 /**
- * T037: Login.vue Form Submission Tests
+ * Login.vue Form Submission Tests
  */
-describe('Login.vue - T037: Form Submission Tests', () => {
+describe('Login.vue - : Form Submission Tests', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     
@@ -199,9 +199,9 @@ describe('Login.vue - T037: Form Submission Tests', () => {
 });
 
 /**
- * T038: Login.vue Validation Error Display Tests
+ * Login.vue Validation Error Display Tests
  */
-describe('Login.vue - T038: Validation Error Display Tests', () => {
+describe('Login.vue - : Validation Error Display Tests', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     

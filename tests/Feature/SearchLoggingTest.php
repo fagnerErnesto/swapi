@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Queue;
 use Tests\TestCase;
 
 /**
- * T014 & T015: Feature tests for search logging integration and queue processing
+ *  Feature tests for search logging integration and queue processing
  *
  * Tests: end-to-end dispatch → verify record, queue job executes successfully
  */
@@ -22,7 +22,7 @@ class SearchLoggingTest extends TestCase
 {
     use RefreshDatabase;
 
-    // ─── T014: End-to-end integration tests ─────────────────────────────────
+    // ─── End-to-end integration tests ─────────────────────────────────
 
     public function test_search_log_service_dispatches_job_that_creates_record(): void
     {
@@ -191,7 +191,7 @@ class SearchLoggingTest extends TestCase
         $this->assertDatabaseCount('search_logs', 2);
     }
 
-    // ─── T015: Queue processing tests ────────────────────────────────────────
+    // ─── Queue processing tests ────────────────────────────────────────
 
     public function test_log_search_query_job_processes_successfully(): void
     {

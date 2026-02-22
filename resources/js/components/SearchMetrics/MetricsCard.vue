@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// T082: MetricsCard component for displaying individual metrics
+// MetricsCard component for displaying individual metrics
 interface Props {
   title: string;
   value: string | number;

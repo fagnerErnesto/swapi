@@ -10,7 +10,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 /**
- * T076: SearchMetricsDashboardController
+ * SearchMetricsDashboardController
  * Controller for displaying search metrics dashboard via Inertia.js
  */
 class SearchMetricsDashboardController extends Controller
@@ -21,7 +21,7 @@ class SearchMetricsDashboardController extends Controller
     ) {}
 
     /**
-     * T077-T078: Display the search metrics dashboard
+     *Display the search metrics dashboard
      * Fetch metrics data and return Inertia response
      */
     public function index(): Response
@@ -33,6 +33,8 @@ class SearchMetricsDashboardController extends Controller
         $slowQueries = $this->analyticsService->getSlowQueries(2000, 10);
         $totalSearches = $this->repository->getTotalCount();
         $searchVolumeData = $this->repository->getSearchVolumeByDate(7);
+        $hourlyVolumeData = $this->repository->getSearchVolumeByHour();
+        $hourlyTopQueries = $this->repository->getTopQueriesByHour(3);
 
         // Return Inertia response with metrics data
         return Inertia::render('SearchMetrics/Index', [
@@ -45,6 +47,8 @@ class SearchMetricsDashboardController extends Controller
                 'date' => $item->date,
                 'count' => (int) $item->count,
             ])->toArray(),
+            'hourlyVolumeData' => $hourlyVolumeData,
+            'hourlyTopQueries' => $hourlyTopQueries,
         ]);
     }
 }

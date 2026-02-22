@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Log;
 use Tests\TestCase;
 
 /**
- * T012: Unit tests for LogSearchQueryJob
+ * Unit tests for LogSearchQueryJob
  *
  * Tests: creates record, handles errors, retry configuration
  */

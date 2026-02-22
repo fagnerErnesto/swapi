@@ -9,7 +9,7 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * T007 / T020: SearchLogFactory
+ * SearchLogFactory
  *
  * Provides default, failed, and anonymous factory states for testing.
  *
