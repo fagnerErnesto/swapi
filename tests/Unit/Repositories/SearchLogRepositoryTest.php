@@ -266,4 +266,91 @@ class SearchLogRepositoryTest extends TestCase
         $this->assertEquals(300.0, $results[1]->execution_time);
         $this->assertEquals(500.0, $results[2]->execution_time);
     }
+
+    public function test_get_total_count_returns_correct_count(): void
+    {
+        SearchLog::factory()->count(15)->create();
+
+        $count = $this->repository->getTotalCount();
+
+        $this->assertEquals(15, $count);
+    }
+
+    public function test_get_total_count_returns_zero_when_no_logs(): void
+    {
+        $count = $this->repository->getTotalCount();
+
+        $this->assertEquals(0, $count);
+    }
+
+    public function test_get_search_volume_by_date_returns_correct_data(): void
+    {
+        // Create logs across multiple days
+        SearchLog::factory()->count(5)->create([
+            'created_at' => now()->subDays(2)->setTime(12, 0, 0),
+        ]);
+
+        SearchLog::factory()->count(3)->create([
+            'created_at' => now()->subDays(1)->setTime(12, 0, 0),
+        ]);
+
+        SearchLog::factory()->count(7)->create([
+            'created_at' => now()->setTime(12, 0, 0),
+        ]);
+
+        // Create old log that should not be included
+        SearchLog::factory()->create([
+            'created_at' => now()->subDays(10)->setTime(12, 0, 0),
+        ]);
+
+        $volumeData = $this->repository->getSearchVolumeByDate(7);
+
+        $this->assertGreaterThanOrEqual(3, $volumeData->count());
+        
+        // Find today's count
+        $todayData = $volumeData->firstWhere('date', now()->format('Y-m-d'));
+        $this->assertNotNull($todayData);
+        $this->assertEquals(7, $todayData->count);
+    }
+
+    public function test_get_search_volume_by_date_respects_day_limit(): void
+    {
+        // Create logs beyond the day limit
+        SearchLog::factory()->create([
+            'created_at' => now()->subDays(10)->setTime(12, 0, 0),
+        ]);
+
+        SearchLog::factory()->create([
+            'created_at' => now()->subDays(2)->setTime(12, 0, 0),
+        ]);
+
+        $volumeData = $this->repository->getSearchVolumeByDate(7);
+
+        // Should only include logs from last 7 days
+        $this->assertCount(1, $volumeData);
+    }
+
+    public function test_get_search_volume_by_date_orders_by_date_ascending(): void
+    {
+        SearchLog::factory()->create([
+            'created_at' => now()->subDays(3)->setTime(12, 0, 0),
+        ]);
+
+        SearchLog::factory()->create([
+            'created_at' => now()->subDays(1)->setTime(12, 0, 0),
+        ]);
+
+        SearchLog::factory()->create([
+            'created_at' => now()->subDays(2)->setTime(12, 0, 0),
+        ]);
+
+        $volumeData = $this->repository->getSearchVolumeByDate(7);
+
+        // Should be in ascending order by date
+        $dates = $volumeData->pluck('date')->toArray();
+        $sortedDates = $dates;
+        sort($sortedDates);
+        
+        $this->assertEquals($sortedDates, $dates);
+    }
 }
