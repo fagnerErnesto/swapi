@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use App\Http\Controllers\Web\AuthController;
+use App\Http\Controllers\SearchMetricsDashboardController;
 
 /*
 |--------------------------------------------------------------------------
@@ -45,5 +46,8 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     // Logout route - T056: User Story 3 (Logout)
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    
+    // T079-T080: Search Metrics Dashboard route (authenticated users only)
+    Route::get('/search-metrics', [SearchMetricsDashboardController::class, 'index'])->name('search-metrics.index');
 });
 

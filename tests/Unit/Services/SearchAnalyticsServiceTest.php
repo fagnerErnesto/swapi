@@ -274,4 +274,74 @@ class SearchAnalyticsServiceTest extends TestCase
 
         $this->assertEquals(5, $metrics['total_searches']);
     }
+
+    public function test_get_formatted_average_execution_time_by_type_returns_formatted_array(): void
+    {
+        SearchLog::factory()->count(5)->create([
+            'search_type' => 'property',
+            'execution_time' => 100.0,
+        ]);
+
+        SearchLog::factory()->count(3)->create([
+            'search_type' => 'service',
+            'execution_time' => 200.0,
+        ]);
+
+        $result = $this->service->getFormattedAverageExecutionTimeByType();
+
+        $this->assertIsArray($result);
+        $this->assertCount(2, $result);
+        
+        // Find the property and service entries
+        $propertyEntry = collect($result)->firstWhere('search_type', 'property');
+        $serviceEntry = collect($result)->firstWhere('search_type', 'service');
+        
+        $this->assertNotNull($propertyEntry);
+        $this->assertNotNull($serviceEntry);
+        
+        $this->assertArrayHasKey('search_type', $propertyEntry);
+        $this->assertArrayHasKey('avg_time', $propertyEntry);
+        
+        $this->assertEquals('property', $propertyEntry['search_type']);
+        $this->assertEquals(100.0, $propertyEntry['avg_time']);
+        
+        $this->assertEquals('service', $serviceEntry['search_type']);
+        $this->assertEquals(200.0, $serviceEntry['avg_time']);
+    }
+
+    public function test_get_formatted_average_execution_time_by_type_filters_by_date_range(): void
+    {
+        SearchLog::factory()->create([
+            'search_type' => 'property',
+            'execution_time' => 100.0,
+            'created_at' => '2025-01-15 12:00:00',
+        ]);
+
+        SearchLog::factory()->create([
+            'search_type' => 'property',
+            'execution_time' => 300.0,
+            'created_at' => '2025-02-15 12:00:00',
+        ]);
+
+        $result = $this->service->getFormattedAverageExecutionTimeByType(
+            fromDate: '2025-02-01',
+            toDate: '2025-02-28'
+        );
+
+        $this->assertIsArray($result);
+        $this->assertCount(1, $result);
+        
+        $propertyEntry = collect($result)->firstWhere('search_type', 'property');
+        
+        // Should only include the February entry (300.0)
+        $this->assertEquals(300.0, $propertyEntry['avg_time']);
+    }
+
+    public function test_get_formatted_average_execution_time_by_type_returns_empty_array_when_no_data(): void
+    {
+        $result = $this->service->getFormattedAverageExecutionTimeByType();
+
+        $this->assertIsArray($result);
+        $this->assertCount(0, $result);
+    }
 }
