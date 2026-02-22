@@ -1,6 +1,6 @@
 <?php
 
-namespace App\DataTransferObjects\Swapi;
+namespace App\DTO\Swapi;
 
 class FilmDTO
 {

@@ -1,33 +1,34 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Http\Controllers\Api\v1;
 
 use App\Http\Controllers\Controller;
-use App\Services\Swapi\PeopleService;
-use Illuminate\Http\Request;
+use App\Services\Swapi\FilmsService;
 use Illuminate\Http\Client\RequestException;
+use Illuminate\Http\Request;
 use OpenApi\Attributes as OA;
+use function App\Http\Controllers\Api\response;
 
-class PeopleController extends Controller
+class FilmsController extends Controller
 {
-    protected PeopleService $peopleService;
+    protected FilmsService $filmsService;
 
-    public function __construct(PeopleService $peopleService)
+    public function __construct(FilmsService $filmsService)
     {
-        $this->peopleService = $peopleService;
+        $this->filmsService = $filmsService;
     }
 
     /**
-     * Display a listing of people
+     * Display a listing of films
      *
      * @param Request $request
      * @return \Illuminate\Http\JsonResponse
      */
     #[OA\Get(
-        path: '/api/v1/swapi/people',
-        tags: ['SWAPI - People'],
-        summary: 'Get list of Star Wars characters',
-        description: 'Retrieves a paginated list of Star Wars characters from SWAPI. Requires authentication.',
+        path: '/api/v1/swapi/films',
+        tags: ['SWAPI - Films'],
+        summary: 'Get list of Star Wars films',
+        description: 'Retrieves a paginated list of Star Wars films from SWAPI. Requires authentication.',
         security: [['bearerAuth' => []]],
         parameters: [
             new OA\Parameter(
@@ -45,16 +46,16 @@ class PeopleController extends Controller
                 schema: new OA\Schema(type: 'integer', default: 10, minimum: 1, maximum: 100)
             ),
             new OA\Parameter(
-                name: 'name',
+                name: 'title',
                 in: 'query',
-                description: 'Filter by character name (case-insensitive partial match)',
+                description: 'Filter by film title (case-insensitive partial match)',
                 required: false,
-                schema: new OA\Schema(type: 'string', example: 'Luke')
+                schema: new OA\Schema(type: 'string', example: 'Hope')
             ),
             new OA\Parameter(
                 name: 'extended',
                 in: 'query',
-                description: 'Include extended details for each person',
+                description: 'Include extended details for each film',
                 required: false,
                 schema: new OA\Schema(type: 'boolean', default: false)
             )
@@ -63,7 +64,7 @@ class PeopleController extends Controller
             new OA\Response(
                 response: 200,
                 description: 'Successful operation',
-                content: new OA\JsonContent(ref: '#/components/schemas/PaginatedPeopleResponse')
+                content: new OA\JsonContent(ref: '#/components/schemas/PaginatedFilmsResponse')
             ),
             new OA\Response(response: 401, description: 'Unauthorized', content: new OA\JsonContent(ref: '#/components/schemas/UnauthorizedError')),
             new OA\Response(response: 500, description: 'External API error', content: new OA\JsonContent(ref: '#/components/schemas/ErrorResponse'))
@@ -74,38 +75,38 @@ class PeopleController extends Controller
         try {
             $page = (int) $request->get('page', 1);
             $limit = (int) $request->get('limit', 10);
-            $name = $request->get('name');
+            $title = $request->get('title');
             $extended = $request->boolean('extended', false);
 
-            $response = $this->peopleService->search($name, $page, $limit, $extended);
+            $response = $this->filmsService->search($title, $page, $limit, $extended);
 
             return $response->toResponse($request);
         } catch (RequestException $e) {
             return response()->json([
-                'error' => 'Failed to fetch people from SWAPI',
+                'error' => 'Failed to fetch films from SWAPI',
                 'message' => $e->getMessage(),
             ], $e->response?->status() ?? 500);
         }
     }
 
     /**
-     * Display the specified person
+     * Display the specified film
      *
      * @param Request $request
      * @param string $id
      * @return \Illuminate\Http\JsonResponse
      */
     #[OA\Get(
-        path: '/api/v1/swapi/people/{id}',
-        tags: ['SWAPI - People'],
-        summary: 'Get a specific Star Wars character',
-        description: 'Retrieves detailed information about a specific Star Wars character by ID. Requires authentication.',
+        path: '/api/v1/swapi/films/{id}',
+        tags: ['SWAPI - Films'],
+        summary: 'Get a specific Star Wars film',
+        description: 'Retrieves detailed information about a specific Star Wars film by ID. Requires authentication.',
         security: [['bearerAuth' => []]],
         parameters: [
             new OA\Parameter(
                 name: 'id',
                 in: 'path',
-                description: 'Character ID',
+                description: 'Film ID',
                 required: true,
                 schema: new OA\Schema(type: 'string', example: '1')
             ),
@@ -121,10 +122,10 @@ class PeopleController extends Controller
             new OA\Response(
                 response: 200,
                 description: 'Successful operation',
-                content: new OA\JsonContent(ref: '#/components/schemas/SinglePersonResponse')
+                content: new OA\JsonContent(ref: '#/components/schemas/SingleFilmResponse')
             ),
             new OA\Response(response: 401, description: 'Unauthorized', content: new OA\JsonContent(ref: '#/components/schemas/UnauthorizedError')),
-            new OA\Response(response: 404, description: 'Character not found', content: new OA\JsonContent(ref: '#/components/schemas/ErrorResponse')),
+            new OA\Response(response: 404, description: 'Film not found', content: new OA\JsonContent(ref: '#/components/schemas/ErrorResponse')),
             new OA\Response(response: 500, description: 'External API error', content: new OA\JsonContent(ref: '#/components/schemas/ErrorResponse'))
         ]
     )]
@@ -133,12 +134,12 @@ class PeopleController extends Controller
         try {
             $extended = $request->boolean('extended', false);
 
-            $response = $this->peopleService->getById($id, $extended);
+            $response = $this->filmsService->getById($id, $extended);
 
             return $response->toResponse($request);
         } catch (RequestException $e) {
             return response()->json([
-                'error' => 'Failed to fetch person from SWAPI',
+                'error' => 'Failed to fetch film from SWAPI',
                 'message' => $e->getMessage(),
             ], $e->response?->status() ?? 500);
         }
