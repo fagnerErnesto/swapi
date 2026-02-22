@@ -180,6 +180,94 @@ use OpenApi\Attributes as OA;
         new OA\Property(property: "message", type: "string", example: "Service temporarily unavailable")
     ]
 )]
+#[OA\Schema(
+    schema: "SearchLogResource",
+    type: "object",
+    properties: [
+        new OA\Property(property: "id", type: "integer", example: 1),
+        new OA\Property(property: "search_type", type: "string", example: "people"),
+        new OA\Property(property: "query_string", type: "string", example: "Luke"),
+        new OA\Property(property: "is_truncated", type: "boolean", example: false),
+        new OA\Property(property: "execution_time", type: "number", format: "float", example: 0.123),
+        new OA\Property(property: "result_count", type: "integer", example: 5),
+        new OA\Property(property: "status", type: "string", example: "success"),
+        new OA\Property(property: "user", type: "object", nullable: true, properties: [
+            new OA\Property(property: "id", type: "integer", example: 1),
+            new OA\Property(property: "name", type: "string", example: "John Doe"),
+            new OA\Property(property: "email", type: "string", format: "email", example: "john@example.com"),
+        ]),
+        new OA\Property(property: "error_type", type: "string", nullable: true, example: null),
+        new OA\Property(property: "error_message", type: "string", nullable: true, example: null),
+        new OA\Property(property: "session_id", type: "string", nullable: true, example: "abc123"),
+        new OA\Property(property: "created_at", type: "string", format: "date-time"),
+        new OA\Property(property: "updated_at", type: "string", format: "date-time"),
+    ]
+)]
+#[OA\Schema(
+    schema: "SearchLogCollection",
+    type: "object",
+    properties: [
+        new OA\Property(
+            property: "data",
+            type: "array",
+            items: new OA\Items(ref: "#/components/schemas/SearchLogResource")
+        ),
+    ]
+)]
+#[OA\Schema(
+    schema: "PopularQueryItem",
+    type: "object",
+    properties: [
+        new OA\Property(property: "query_string", type: "string", example: "Luke"),
+        new OA\Property(property: "search_count", type: "integer", example: 42),
+        new OA\Property(property: "unique_users", type: "integer", example: 10),
+        new OA\Property(property: "average_execution_time", type: "number", format: "float", example: 0.12),
+        new OA\Property(property: "average_result_count", type: "number", format: "float", example: 3.5),
+        new OA\Property(property: "first_searched_at", type: "string", format: "date-time", nullable: true),
+        new OA\Property(property: "last_searched_at", type: "string", format: "date-time", nullable: true),
+    ]
+)]
+#[OA\Schema(
+    schema: "PopularQueriesResponse",
+    type: "object",
+    properties: [
+        new OA\Property(
+            property: "data",
+            type: "array",
+            items: new OA\Items(ref: "#/components/schemas/PopularQueryItem")
+        ),
+    ]
+)]
+#[OA\Schema(
+    schema: "SearchMetricsResponse",
+    type: "object",
+    properties: [
+        new OA\Property(property: "data", type: "object", properties: [
+            new OA\Property(property: "total_searches", type: "integer", example: 1000),
+            new OA\Property(property: "successful_searches", type: "integer", example: 950),
+            new OA\Property(property: "failed_searches", type: "integer", example: 30),
+            new OA\Property(property: "timeout_searches", type: "integer", example: 20),
+            new OA\Property(property: "success_rate", type: "number", format: "float", example: 95.0),
+            new OA\Property(property: "average_execution_time", type: "number", format: "float", example: 0.15),
+            new OA\Property(property: "median_execution_time", type: "number", format: "float", example: 0.12),
+            new OA\Property(property: "p95_execution_time", type: "number", format: "float", example: 0.45),
+            new OA\Property(property: "p99_execution_time", type: "number", format: "float", example: 0.80),
+            new OA\Property(property: "average_result_count", type: "number", format: "float", example: 4.2),
+            new OA\Property(property: "zero_result_searches", type: "integer", example: 50),
+            new OA\Property(property: "zero_result_rate", type: "number", format: "float", example: 5.0),
+            new OA\Property(property: "unique_users", type: "integer", example: 200),
+            new OA\Property(property: "anonymous_searches", type: "integer", example: 100),
+            new OA\Property(property: "searches_by_type", type: "object"),
+            new OA\Property(property: "searches_by_day", type: "object"),
+            new OA\Property(property: "top_queries", type: "array", items: new OA\Items(ref: "#/components/schemas/PopularQueryItem")),
+            new OA\Property(property: "slowest_queries", type: "array", items: new OA\Items(type: "object")),
+            new OA\Property(property: "date_range", type: "object", properties: [
+                new OA\Property(property: "from", type: "string", format: "date", nullable: true),
+                new OA\Property(property: "to", type: "string", format: "date", nullable: true),
+            ]),
+        ]),
+    ]
+)]
 class OpenApi
 {
     // This class serves as a container for OpenAPI annotations
