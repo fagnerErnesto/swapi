@@ -20,348 +20,6 @@
         }
     ],
     "paths": {
-        "/api/v1/swapi/films": {
-            "get": {
-                "tags": [
-                    "SWAPI - Films"
-                ],
-                "summary": "Get list of Star Wars films",
-                "description": "Retrieves a paginated list of Star Wars films from SWAPI. Requires authentication.",
-                "operationId": "ac4aa080488c8a3dfee9cffe40862152",
-                "parameters": [
-                    {
-                        "name": "page",
-                        "in": "query",
-                        "description": "Page number for pagination",
-                        "required": false,
-                        "schema": {
-                            "type": "integer",
-                            "default": 1,
-                            "minimum": 1
-                        }
-                    },
-                    {
-                        "name": "limit",
-                        "in": "query",
-                        "description": "Number of results per page",
-                        "required": false,
-                        "schema": {
-                            "type": "integer",
-                            "default": 10,
-                            "maximum": 100,
-                            "minimum": 1
-                        }
-                    },
-                    {
-                        "name": "title",
-                        "in": "query",
-                        "description": "Filter by film title (case-insensitive partial match)",
-                        "required": false,
-                        "schema": {
-                            "type": "string",
-                            "example": "Hope"
-                        }
-                    },
-                    {
-                        "name": "extended",
-                        "in": "query",
-                        "description": "Include extended details for each film",
-                        "required": false,
-                        "schema": {
-                            "type": "boolean",
-                            "default": false
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Successful operation",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/PaginatedFilmsResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Unauthorized",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/UnauthorizedError"
-                                }
-                            }
-                        }
-                    },
-                    "500": {
-                        "description": "External API error",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ]
-            }
-        },
-        "/api/v1/swapi/films/{id}": {
-            "get": {
-                "tags": [
-                    "SWAPI - Films"
-                ],
-                "summary": "Get a specific Star Wars film",
-                "description": "Retrieves detailed information about a specific Star Wars film by ID. Requires authentication.",
-                "operationId": "28660eeb829aacead7d3aca3acf23309",
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "description": "Film ID",
-                        "required": true,
-                        "schema": {
-                            "type": "string",
-                            "example": "1"
-                        }
-                    },
-                    {
-                        "name": "extended",
-                        "in": "query",
-                        "description": "Include extended details",
-                        "required": false,
-                        "schema": {
-                            "type": "boolean",
-                            "default": false
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Successful operation",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/SingleFilmResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Unauthorized",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/UnauthorizedError"
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "description": "Film not found",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "500": {
-                        "description": "External API error",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ]
-            }
-        },
-        "/api/v1/swapi/people": {
-            "get": {
-                "tags": [
-                    "SWAPI - People"
-                ],
-                "summary": "Get list of Star Wars characters",
-                "description": "Retrieves a paginated list of Star Wars characters from SWAPI. Requires authentication.",
-                "operationId": "8ca5762e684267a5f4d3863d65cb4993",
-                "parameters": [
-                    {
-                        "name": "page",
-                        "in": "query",
-                        "description": "Page number for pagination",
-                        "required": false,
-                        "schema": {
-                            "type": "integer",
-                            "default": 1,
-                            "minimum": 1
-                        }
-                    },
-                    {
-                        "name": "limit",
-                        "in": "query",
-                        "description": "Number of results per page",
-                        "required": false,
-                        "schema": {
-                            "type": "integer",
-                            "default": 10,
-                            "maximum": 100,
-                            "minimum": 1
-                        }
-                    },
-                    {
-                        "name": "name",
-                        "in": "query",
-                        "description": "Filter by character name (case-insensitive partial match)",
-                        "required": false,
-                        "schema": {
-                            "type": "string",
-                            "example": "Luke"
-                        }
-                    },
-                    {
-                        "name": "extended",
-                        "in": "query",
-                        "description": "Include extended details for each person",
-                        "required": false,
-                        "schema": {
-                            "type": "boolean",
-                            "default": false
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Successful operation",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/PaginatedPeopleResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Unauthorized",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/UnauthorizedError"
-                                }
-                            }
-                        }
-                    },
-                    "500": {
-                        "description": "External API error",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ]
-            }
-        },
-        "/api/v1/swapi/people/{id}": {
-            "get": {
-                "tags": [
-                    "SWAPI - People"
-                ],
-                "summary": "Get a specific Star Wars character",
-                "description": "Retrieves detailed information about a specific Star Wars character by ID. Requires authentication.",
-                "operationId": "ebdf07dcfc5c636a2c17f56c1dc0b853",
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "description": "Character ID",
-                        "required": true,
-                        "schema": {
-                            "type": "string",
-                            "example": "1"
-                        }
-                    },
-                    {
-                        "name": "extended",
-                        "in": "query",
-                        "description": "Include extended details",
-                        "required": false,
-                        "schema": {
-                            "type": "boolean",
-                            "default": false
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Successful operation",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/SinglePersonResponse"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Unauthorized",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/UnauthorizedError"
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "description": "Character not found",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    },
-                    "500": {
-                        "description": "External API error",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ErrorResponse"
-                                }
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ]
-            }
-        },
         "/api/v1/auth/register": {
             "post": {
                 "tags": [
@@ -540,6 +198,757 @@
                                         }
                                     },
                                     "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/swapi/films": {
+            "get": {
+                "tags": [
+                    "SWAPI - Films"
+                ],
+                "summary": "Get list of Star Wars films",
+                "description": "Retrieves a paginated list of Star Wars films from SWAPI. Requires authentication.",
+                "operationId": "ccddfd501000d0195c3a8fb9fb79ca94",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number for pagination",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Number of results per page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 10,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "title",
+                        "in": "query",
+                        "description": "Filter by film title (case-insensitive partial match)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "Hope"
+                        }
+                    },
+                    {
+                        "name": "extended",
+                        "in": "query",
+                        "description": "Include extended details for each film",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "default": false
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PaginatedFilmsResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "External API error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/swapi/films/{id}": {
+            "get": {
+                "tags": [
+                    "SWAPI - Films"
+                ],
+                "summary": "Get a specific Star Wars film",
+                "description": "Retrieves detailed information about a specific Star Wars film by ID. Requires authentication.",
+                "operationId": "60447b423483c8e39c07b815ea6ce5af",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Film ID",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "1"
+                        }
+                    },
+                    {
+                        "name": "extended",
+                        "in": "query",
+                        "description": "Include extended details",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "default": false
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SingleFilmResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Film not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "External API error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/swapi/people": {
+            "get": {
+                "tags": [
+                    "SWAPI - People"
+                ],
+                "summary": "Get list of Star Wars characters",
+                "description": "Retrieves a paginated list of Star Wars characters from SWAPI. Requires authentication.",
+                "operationId": "f8bfc46199d8ddc5145fe502d9d3ae5f",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number for pagination",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Number of results per page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 10,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "name",
+                        "in": "query",
+                        "description": "Filter by character name (case-insensitive partial match)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "Luke"
+                        }
+                    },
+                    {
+                        "name": "extended",
+                        "in": "query",
+                        "description": "Include extended details for each person",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "default": false
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PaginatedPeopleResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "External API error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/swapi/people/{id}": {
+            "get": {
+                "tags": [
+                    "SWAPI - People"
+                ],
+                "summary": "Get a specific Star Wars character",
+                "description": "Retrieves detailed information about a specific Star Wars character by ID. Requires authentication.",
+                "operationId": "da92b12dc2cd586eff3db0741897f24b",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Character ID",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "1"
+                        }
+                    },
+                    {
+                        "name": "extended",
+                        "in": "query",
+                        "description": "Include extended details",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "default": false
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SinglePersonResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Character not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "External API error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/search-logs": {
+            "get": {
+                "tags": [
+                    "Search Logs"
+                ],
+                "summary": "Get list of search logs",
+                "description": "Retrieves paginated search logs with filtering. Regular users see only their own logs, admins can see all logs.",
+                "operationId": "01e72040d19b7f49b151812aff20b9ff",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "description": "Filter by user ID (admin only)",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "from_date",
+                        "in": "query",
+                        "description": "Start date for filtering (YYYY-MM-DD)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2024-01-01"
+                        }
+                    },
+                    {
+                        "name": "to_date",
+                        "in": "query",
+                        "description": "End date for filtering (YYYY-MM-DD)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2024-12-31"
+                        }
+                    },
+                    {
+                        "name": "search_type",
+                        "in": "query",
+                        "description": "Filter by search type",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "people"
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "description": "Filter by status",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "success",
+                                "failure",
+                                "timeout"
+                            ],
+                            "example": "success"
+                        }
+                    },
+                    {
+                        "name": "min_execution_time",
+                        "in": "query",
+                        "description": "Minimum execution time in milliseconds",
+                        "required": false,
+                        "schema": {
+                            "type": "number",
+                            "example": 100
+                        }
+                    },
+                    {
+                        "name": "max_execution_time",
+                        "in": "query",
+                        "description": "Maximum execution time in milliseconds",
+                        "required": false,
+                        "schema": {
+                            "type": "number",
+                            "example": 5000
+                        }
+                    },
+                    {
+                        "name": "sort_by",
+                        "in": "query",
+                        "description": "Field to sort by",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "created_at",
+                            "example": "created_at"
+                        }
+                    },
+                    {
+                        "name": "sort_order",
+                        "in": "query",
+                        "description": "Sort order",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "desc",
+                            "enum": [
+                                "asc",
+                                "desc"
+                            ],
+                            "example": "desc"
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "description": "Results per page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 50,
+                            "maximum": 100,
+                            "minimum": 1,
+                            "example": 50
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SearchLogCollection"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden - Unauthorized access to other users' search logs",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/search-logs/{id}": {
+            "get": {
+                "tags": [
+                    "Search Logs"
+                ],
+                "summary": "Get single search log",
+                "description": "Retrieves a specific search log by ID. Users can only view their own logs unless they are admins.",
+                "operationId": "106072196f365e1cdbdcc90c0e3d964c",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Search log ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SearchLogResource"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden - Unauthorized access to this search log",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Search log not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/search-logs/metrics": {
+            "get": {
+                "tags": [
+                    "Search Logs"
+                ],
+                "summary": "Get search analytics metrics",
+                "description": "Retrieves aggregated search analytics including success rates, execution times, popular queries, and trends.",
+                "operationId": "61213d78c1f779d8178fdaa72b3b934e",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "description": "Filter metrics by user ID (admin only)",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "search_type",
+                        "in": "query",
+                        "description": "Filter by search type",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "people"
+                        }
+                    },
+                    {
+                        "name": "from_date",
+                        "in": "query",
+                        "description": "Start date (YYYY-MM-DD)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2024-01-01"
+                        }
+                    },
+                    {
+                        "name": "to_date",
+                        "in": "query",
+                        "description": "End date (YYYY-MM-DD)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2024-12-31"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SearchMetricsResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedError"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden - Unauthorized access to other users' search logs",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/search-logs/popular-queries": {
+            "get": {
+                "tags": [
+                    "Search Logs"
+                ],
+                "summary": "Get popular search queries",
+                "description": "Retrieves the most frequently executed search queries with frequency counts.",
+                "operationId": "8edfcb2e4d801819861e62c3d415ee2e",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Number of results",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 10,
+                            "maximum": 100,
+                            "minimum": 1,
+                            "example": 10
+                        }
+                    },
+                    {
+                        "name": "search_type",
+                        "in": "query",
+                        "description": "Filter by search type",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "people"
+                        }
+                    },
+                    {
+                        "name": "from_date",
+                        "in": "query",
+                        "description": "Start date (YYYY-MM-DD)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2024-01-01"
+                        }
+                    },
+                    {
+                        "name": "to_date",
+                        "in": "query",
+                        "description": "End date (YYYY-MM-DD)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2024-12-31"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PopularQueriesResponse"
                                 }
                             }
                         }
@@ -920,6 +1329,247 @@
                     }
                 },
                 "type": "object"
+            },
+            "SearchLogResource": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "search_type": {
+                        "type": "string",
+                        "example": "people"
+                    },
+                    "query_string": {
+                        "type": "string",
+                        "example": "Luke"
+                    },
+                    "is_truncated": {
+                        "type": "boolean",
+                        "example": false
+                    },
+                    "execution_time": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 0.123
+                    },
+                    "result_count": {
+                        "type": "integer",
+                        "example": 5
+                    },
+                    "status": {
+                        "type": "string",
+                        "example": "success"
+                    },
+                    "user": {
+                        "properties": {
+                            "id": {
+                                "type": "integer",
+                                "example": 1
+                            },
+                            "name": {
+                                "type": "string",
+                                "example": "John Doe"
+                            },
+                            "email": {
+                                "type": "string",
+                                "format": "email",
+                                "example": "john@example.com"
+                            }
+                        },
+                        "type": "object",
+                        "nullable": true
+                    },
+                    "error_type": {
+                        "type": "string",
+                        "example": null,
+                        "nullable": true
+                    },
+                    "error_message": {
+                        "type": "string",
+                        "example": null,
+                        "nullable": true
+                    },
+                    "session_id": {
+                        "type": "string",
+                        "example": "abc123",
+                        "nullable": true
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "type": "object"
+            },
+            "SearchLogCollection": {
+                "properties": {
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/SearchLogResource"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "PopularQueryItem": {
+                "properties": {
+                    "query_string": {
+                        "type": "string",
+                        "example": "Luke"
+                    },
+                    "search_count": {
+                        "type": "integer",
+                        "example": 42
+                    },
+                    "unique_users": {
+                        "type": "integer",
+                        "example": 10
+                    },
+                    "average_execution_time": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 0.12
+                    },
+                    "average_result_count": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 3.5
+                    },
+                    "first_searched_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "last_searched_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "PopularQueriesResponse": {
+                "properties": {
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/PopularQueryItem"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "SearchMetricsResponse": {
+                "properties": {
+                    "data": {
+                        "properties": {
+                            "total_searches": {
+                                "type": "integer",
+                                "example": 1000
+                            },
+                            "successful_searches": {
+                                "type": "integer",
+                                "example": 950
+                            },
+                            "failed_searches": {
+                                "type": "integer",
+                                "example": 30
+                            },
+                            "timeout_searches": {
+                                "type": "integer",
+                                "example": 20
+                            },
+                            "success_rate": {
+                                "type": "number",
+                                "format": "float",
+                                "example": 95
+                            },
+                            "average_execution_time": {
+                                "type": "number",
+                                "format": "float",
+                                "example": 0.15
+                            },
+                            "median_execution_time": {
+                                "type": "number",
+                                "format": "float",
+                                "example": 0.12
+                            },
+                            "p95_execution_time": {
+                                "type": "number",
+                                "format": "float",
+                                "example": 0.45
+                            },
+                            "p99_execution_time": {
+                                "type": "number",
+                                "format": "float",
+                                "example": 0.8
+                            },
+                            "average_result_count": {
+                                "type": "number",
+                                "format": "float",
+                                "example": 4.2
+                            },
+                            "zero_result_searches": {
+                                "type": "integer",
+                                "example": 50
+                            },
+                            "zero_result_rate": {
+                                "type": "number",
+                                "format": "float",
+                                "example": 5
+                            },
+                            "unique_users": {
+                                "type": "integer",
+                                "example": 200
+                            },
+                            "anonymous_searches": {
+                                "type": "integer",
+                                "example": 100
+                            },
+                            "searches_by_type": {
+                                "type": "object"
+                            },
+                            "searches_by_day": {
+                                "type": "object"
+                            },
+                            "top_queries": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/PopularQueryItem"
+                                }
+                            },
+                            "slowest_queries": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object"
+                                }
+                            },
+                            "date_range": {
+                                "properties": {
+                                    "from": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "nullable": true
+                                    },
+                                    "to": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "nullable": true
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        },
+                        "type": "object"
+                    }
+                },
+                "type": "object"
             }
         },
         "securitySchemes": {
@@ -943,6 +1593,10 @@
         {
             "name": "SWAPI - Films",
             "description": "Star Wars API - Films endpoints"
+        },
+        {
+            "name": "Search Logs",
+            "description": "Search Logs"
         }
     ],
     "security": [
