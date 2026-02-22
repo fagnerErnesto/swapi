@@ -7,7 +7,6 @@ use App\Services\Swapi\FilmsService;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Http\Request;
 use OpenApi\Attributes as OA;
-use function App\Http\Controllers\Api\response;
 
 class FilmsController extends Controller
 {

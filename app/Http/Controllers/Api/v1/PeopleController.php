@@ -7,7 +7,6 @@ use App\Services\Swapi\PeopleService;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Http\Request;
 use OpenApi\Attributes as OA;
-use function App\Http\Controllers\Api\response;
 
 class PeopleController extends Controller
 {
