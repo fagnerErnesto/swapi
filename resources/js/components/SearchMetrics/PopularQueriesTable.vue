@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // T084: PopularQueriesTable component for displaying top queries
+import { formatDuration } from '@/utils/formatDuration';
 interface QueryData {
   query_string: string;
   search_count: number;
@@ -66,7 +67,7 @@ const displayedQueries = props.queries.slice(0, 10);
               v-if="query.avg_execution_time !== undefined"
               class="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
             >
-              {{ (query.avg_execution_time * 1000).toFixed(0) }}ms
+              {{ formatDuration(query.avg_execution_time) }}
             </td>
           </tr>
         </tbody>

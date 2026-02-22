@@ -5,6 +5,7 @@ import App from '@/Pages/App.vue';
 import MetricsCard from '@/Components/SearchMetrics/MetricsCard.vue';
 import SearchVolumeChart from '@/Components/SearchMetrics/SearchVolumeChart.vue';
 import PopularQueriesTable from '@/Components/SearchMetrics/PopularQueriesTable.vue';
+import { formatDuration } from '@/utils/formatDuration';
 
 // T081: Props from Inertia (from SearchMetricsDashboardController)
 interface Props {
@@ -36,7 +37,7 @@ const props = defineProps<Props>();
 const avgTimeDisplay = computed(() => {
   return props.averageExecutionTimeByType.map(item => ({
     type: item.search_type,
-    time: `${(item.avg_time * 1000).toFixed(0)}ms`,
+    time: formatDuration(item.avg_time),
   }));
 });
 
@@ -128,7 +129,7 @@ const zeroResultRateDisplay = computed(() => {
                     {{ query.query_string }}
                   </td>
                   <td class="px-6 py-4 text-sm text-gray-900">
-                    {{ (query.execution_time * 1000).toFixed(0) }}ms
+                    {{ formatDuration(query.execution_time) }}
                   </td>
                 </tr>
               </tbody>
