@@ -353,4 +353,111 @@ class SearchLogRepositoryTest extends TestCase
         
         $this->assertEquals($sortedDates, $dates);
     }
+
+    public function test_get_search_volume_by_hour_returns_24_entries(): void
+    {
+        SearchLog::factory()->create(['created_at' => now()->setTime(10, 0, 0)]);
+
+        $result = $this->repository->getSearchVolumeByHour();
+
+        $this->assertCount(24, $result);
+        $this->assertEquals(0, $result[0]['hour']);
+        $this->assertEquals(23, $result[23]['hour']);
+    }
+
+    public function test_get_search_volume_by_hour_counts_correct_hour(): void
+    {
+        // 3 searches at 10am
+        SearchLog::factory()->count(3)->create(['created_at' => now()->setTime(10, 0, 0)]);
+        // 2 searches at 2pm
+        SearchLog::factory()->count(2)->create(['created_at' => now()->setTime(14, 0, 0)]);
+
+        $result = $this->repository->getSearchVolumeByHour();
+
+        $byHour = collect($result)->keyBy('hour');
+
+        $this->assertEquals(3, $byHour->get(10)['count']);
+        $this->assertEquals(2, $byHour->get(14)['count']);
+        $this->assertEquals(0, $byHour->get(9)['count']);
+    }
+
+    public function test_get_search_volume_by_hour_fills_missing_hours_with_zero(): void
+    {
+        SearchLog::factory()->count(5)->create(['created_at' => now()->setTime(15, 0, 0)]);
+
+        $result = $this->repository->getSearchVolumeByHour();
+
+        // All hours present
+        $this->assertCount(24, $result);
+
+        // Hours with no data are zero
+        $byHour = collect($result)->keyBy('hour');
+        $this->assertEquals(0, $byHour->get(0)['count']);
+        $this->assertEquals(0, $byHour->get(23)['count']);
+        $this->assertEquals(5, $byHour->get(15)['count']);
+    }
+
+    public function test_get_top_queries_by_hour_returns_24_entries(): void
+    {
+        SearchLog::factory()->create(['created_at' => now()->setTime(8, 0, 0)]);
+
+        $result = $this->repository->getTopQueriesByHour();
+
+        $this->assertCount(24, $result);
+        $this->assertEquals(0, $result[0]['hour']);
+        $this->assertEquals(23, $result[23]['hour']);
+    }
+
+    public function test_get_top_queries_by_hour_returns_correct_top_queries(): void
+    {
+        // Create 3 different queries at 9am
+        SearchLog::factory()->count(5)->create([
+            'created_at' => now()->setTime(9, 0, 0),
+            'query_string' => 'lawn mowing',
+        ]);
+        SearchLog::factory()->count(3)->create([
+            'created_at' => now()->setTime(9, 0, 0),
+            'query_string' => 'tree trimming',
+        ]);
+        SearchLog::factory()->count(1)->create([
+            'created_at' => now()->setTime(9, 0, 0),
+            'query_string' => 'gardening',
+        ]);
+
+        $result = $this->repository->getTopQueriesByHour(3);
+
+        $byHour = collect($result)->keyBy('hour');
+        $hour9 = $byHour->get(9);
+
+        $this->assertCount(3, $hour9['top_queries']);
+        $this->assertEquals('lawn mowing', $hour9['top_queries'][0]['query_string']);
+        $this->assertEquals(5, $hour9['top_queries'][0]['count']);
+        $this->assertEquals('tree trimming', $hour9['top_queries'][1]['query_string']);
+    }
+
+    public function test_get_top_queries_by_hour_respects_top_n_limit(): void
+    {
+        // Create 5 different queries at 14pm
+        foreach (range(1, 5) as $i) {
+            SearchLog::factory()->count($i)->create([
+                'created_at' => now()->setTime(14, 0, 0),
+                'query_string' => "query $i",
+            ]);
+        }
+
+        $result = $this->repository->getTopQueriesByHour(2);
+
+        $byHour = collect($result)->keyBy('hour');
+        $this->assertCount(2, $byHour->get(14)['top_queries']);
+    }
+
+    public function test_get_top_queries_by_hour_empty_hours_have_no_queries(): void
+    {
+        SearchLog::factory()->create(['created_at' => now()->setTime(12, 0, 0)]);
+
+        $result = $this->repository->getTopQueriesByHour();
+
+        $byHour = collect($result)->keyBy('hour');
+        $this->assertEmpty($byHour->get(3)['top_queries']);
+    }
 }

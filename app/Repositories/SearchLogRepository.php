@@ -211,4 +211,59 @@ class SearchLogRepository
             ->orderBy('date', 'asc')
             ->get();
     }
+
+    /**
+     * Get search volume grouped by hour of day (0–23), across all data.
+     *
+     * @return array<int, array{hour: int, count: int}>
+     */
+    public function getSearchVolumeByHour(): array
+    {
+        return SearchLog::query()
+            ->select(DB::raw('HOUR(created_at) as hour'), DB::raw('COUNT(*) as count'))
+            ->groupBy('hour')
+            ->orderBy('hour', 'asc')
+            ->get()
+            ->keyBy(fn ($row) => (int) $row->hour)
+            ->pipe(function ($rows) {
+                return collect(range(0, 23))->map(fn ($h) => [
+                    'hour'  => $h,
+                    'count' => (int) ($rows->get($h)?->count ?? 0),
+                ])->values()->all();
+            });
+    }
+
+    /**
+     * Get top N query strings per hour of day.
+     *
+     * @return array<int, array{hour: int, top_queries: array<int, array{query_string: string, count: int}>}>
+     */
+    public function getTopQueriesByHour(int $topN = 3): array
+    {
+        $rows = SearchLog::query()
+            ->select([
+                DB::raw('HOUR(created_at) as hour'),
+                'query_string',
+                DB::raw('COUNT(*) as count'),
+            ])
+            ->groupBy('hour', 'query_string')
+            ->orderBy('hour')
+            ->orderBy('count', 'desc')
+            ->get()
+            ->each(fn ($row) => $row->hour = (int) $row->hour);
+
+        return collect(range(0, 23))->map(function ($hour) use ($rows, $topN) {
+            $queries = $rows
+                ->where('hour', $hour)
+                ->take($topN)
+                ->map(fn ($r) => [
+                    'query_string' => $r->query_string,
+                    'count'        => (int) $r->count,
+                ])
+                ->values()
+                ->all();
+
+            return ['hour' => $hour, 'top_queries' => $queries];
+        })->all();
+    }
 }
